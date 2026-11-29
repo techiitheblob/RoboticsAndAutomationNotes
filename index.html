@@ -880,6 +880,10 @@
       <a href="#robotic-sensors" class="nav-item"><i class="fa-solid fa-microchip"></i> 8.1 Robotic Sensors (Acoustic, Optic, Force, Encoders) <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#robotic-vision" class="nav-item"><i class="fa-solid fa-eye"></i> 8.2 Robotic Vision & Visual Guidance <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#image-processing" class="nav-item"><i class="fa-solid fa-image"></i> 8.3 Image Processing (Segmentation & Features) <span class="nav-star" title="Important for End-Sem">★</span></a>
+
+      <div class="menu-chapter-title">Chapter 9: Supplementary Lecture Notes</div>
+      <a href="#euler-lagrange-robotics" class="nav-item"><i class="fa-solid fa-atom"></i> 9.1 Euler–Lagrange Modelling of Robots</a>
+      <a href="#linear-regression-ml" class="nav-item"><i class="fa-solid fa-chart-line"></i> 9.2 Linear Regression &amp; Optimization</a>
     </div>
   </aside>
 
@@ -6230,6 +6234,117 @@
         </div>
       </section>
 
+
+
+      <!-- CHAPTER 9 BANNER (SEPARATE SUPPLEMENTARY SECTION) -->
+      <div id="supplementary-notes" class="chapter-banner-hidden" style="margin-top: 80px;">
+        <div class="chapter-badge" style="background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.35); color: #a78bfa;">
+          <i class="fa-solid fa-layer-group"></i> Chapter 09 &bull; Supplementary Lecture Notes
+        </div>
+        <h1 class="chapter-heading">Euler–Lagrange Modelling of Robots &amp; Linear Regression</h1>
+        <p class="lead-text">
+          Complete transcription of supplementary lecture notes: Energy-based Euler–Lagrange dynamic modelling (<em>Dr. Parth S. Thakar</em>) and Mathematical Introduction to Linear Regression &amp; Convex Optimization.
+        </p>
+      </div>
+
+      <!-- SECTION 9.1: EULER-LAGRANGE MODELLING OF ROBOTS -->
+      <section id="euler-lagrange-robotics">
+        <h2 class="section-heading">
+          <span class="sec-number">9.1</span> Energy-Based (Euler–Lagrange) Modelling for Robotics
+        </h2>
+
+        <div class="callout callout-info">
+          <div class="callout-title"><i class="fa-solid fa-bullseye"></i> Two-Link Planar Manipulator &amp; Control Aims</div>
+          <div class="callout-content" style="font-size: 0.95rem;">
+            &bull; <strong>Parameters:</strong> Link lengths $l_1, l_2$; masses $m_1, m_2$; $	heta_1$ = angle of Link 1 w.r.t. inertial frame; $	heta_2$ = angle of Link 2 w.r.t. Link 1; $	au_1, 	au_2$ = actuator torques.<br>
+            &bull; <strong>Aims:</strong> (1) Dynamic Modelling, (2) Control design using <strong>Feedback Linearization</strong>, (3) Open-loop &amp; Closed-loop control simulations in <strong>MATLAB / Simulink</strong>.
+          </div>
+        </div>
+
+        <h3 class="subsection-heading"><i class="fa-solid fa-atom"></i> General $n$-DOF Euler–Lagrange Equation &amp; Actuation</h3>
+        <div class="math-block">
+          $$\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}}\right) - \frac{\partial \mathcal{L}}{\partial q} + \frac{\partial \mathcal{R}}{\partial \dot{q}} = u \qquad (1)$$
+        </div>
+        <ul style="margin-left: 20px; color: var(--text-muted); font-size: 0.95rem;">
+          <li>$q \in \mathbb{R}^n$: generalized coordinate vector.</li>
+          <li>$\mathcal{L} \in \mathbb{R}$: Lagrangian of the system, $\mathcal{L} = \text{K.E.} - \text{P.E.}$</li>
+          <li>$\mathcal{R} \in \mathbb{R}$: Rayleigh dissipation function, $\mathcal{R} = \frac{1}{2}\sum_{i=1}^n c_i \dot{q}_i^2$.</li>
+          <li>$u \in \mathbb{R}^m$: input vector &rarr; <strong>$m = n$</strong>: Fully actuated; <strong>$m &lt; n$</strong>: Underactuated; <strong>$m &gt; n$</strong>: Overactuated.</li>
+        </ul>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-blue); margin-top: 16px;">
+          <strong>Equivalent Matrix Form:</strong>
+          $$M(q)\ddot{q} + C(q, \dot{q})\dot{q} + G(q) + R(\dot{q}) = u \qquad (2)$$
+          where $M: \mathbb{R}^n \to \mathbb{R}^{n\times n}$ (Inertia), $C: \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}^{n\times n}$ (Coriolis &amp; Centrifugal), $G: \mathbb{R}^n \to \mathbb{R}^n$ (Gravity), and $R: \mathbb{R}^n \to \mathbb{R}^n$ (Friction).
+        </div>
+
+        <h3 class="subsection-heading"><i class="fa-solid fa-calculator"></i> Complete Derivation: 2-Link Planar Robot</h3>
+        <div class="derivation-step" style="border-left-color: var(--accent-coral);">
+          <strong>1. Link 1 Kinematics &amp; Energy:</strong>
+          $$x_1 = l_1\cos\theta_1,\; y_1 = l_1\sin\theta_1 \implies \dot{x}_1 = -l_1\sin\theta_1\dot{\theta}_1,\; \dot{y}_1 = l_1\cos\theta_1\dot{\theta}_1 \implies v_1^2 = l_1^2\dot{\theta}_1^2$$
+          $$K_1 = \frac{1}{2}m_1 l_1^2 \dot{\theta}_1^2, \qquad P_1 = m_1 g l_1 \sin\theta_1$$
+        </div>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-emerald); margin-top: 12px;">
+          <strong>2. Link 2 Kinematics &amp; Energy:</strong>
+          $$x_2 = l_1\cos\theta_1 + l_2\cos(\theta_1+\theta_2), \qquad y_2 = l_1\sin\theta_1 + l_2\sin(\theta_1+\theta_2)$$
+          $$v_2^2 = \dot{x}_2^2 + \dot{y}_2^2 = l_1^2\dot{\theta}_1^2 + l_2^2(\dot{\theta}_1+\dot{\theta}_2)^2 + 2l_1 l_2(\dot{\theta}_1^2 + \dot{\theta}_1\dot{\theta}_2)\cos\theta_2$$
+          $$K_2 = \frac{1}{2}m_2 l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2 l_2^2(\dot{\theta}_1+\dot{\theta}_2)^2 + m_2 l_1 l_2(\dot{\theta}_1^2 + \dot{\theta}_1\dot{\theta}_2)\cos\theta_2$$
+          $$P_2 = m_2 g\big(l_1\sin\theta_1 + l_2\sin(\theta_1+\theta_2)\big)$$
+        </div>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-blue); margin-top: 12px;">
+          <strong>3. Total Lagrangian $\mathcal{L} = (K_1 + K_2) - (P_1 + P_2)$ &amp; Torque Equations:</strong>
+          $$\mathcal{L} = \frac{1}{2}(m_1+m_2)l_1^2\dot{\theta}_1^2 + \frac{1}{2}m_2 l_2^2(\dot{\theta}_1+\dot{\theta}_2)^2 + m_2 l_1 l_2(\dot{\theta}_1^2 + \dot{\theta}_1\dot{\theta}_2)\cos\theta_2 - (m_1+m_2)gl_1\sin\theta_1 - m_2 g l_2\sin(\theta_1+\theta_2)$$
+          Applying $\frac{d}{dt}\left(\frac{\partial\mathcal{L}}{\partial\dot{\theta}_i}\right) - \frac{\partial\mathcal{L}}{\partial\theta_i} = \tau_i$ yields:
+          $$\tau_1 = \big[(m_1+m_2)l_1^2 + m_2 l_2^2 + 2m_2 l_1 l_2\cos\theta_2\big]\ddot{\theta}_1 + \big[m_2 l_2^2 + m_2 l_1 l_2\cos\theta_2\big]\ddot{\theta}_2 - m_2 l_1 l_2(2\dot{\theta}_1\dot{\theta}_2 + \dot{\theta}_2^2)\sin\theta_2 + (m_1+m_2)gl_1\cos\theta_1 + m_2 g l_2\cos(\theta_1+\theta_2)$$
+          $$\tau_2 = \big[m_2 l_2^2 + m_2 l_1 l_2\cos\theta_2\big]\ddot{\theta}_1 + m_2 l_2^2\ddot{\theta}_2 + m_2 l_1 l_2\dot{\theta}_1^2\sin\theta_2 + m_2 g l_2\cos(\theta_1+\theta_2)$$
+          In matrix form $M(q)\ddot{q} + C(q,\dot{q}) + G(q) = \tau$:
+          $$M(q) = \begin{bmatrix} (m_1+m_2)l_1^2 + m_2 l_2^2 + 2m_2 l_1 l_2\cos\theta_2 & m_2 l_2^2 + m_2 l_1 l_2\cos\theta_2 \\ m_2 l_2^2 + m_2 l_1 l_2\cos\theta_2 & m_2 l_2^2 \end{bmatrix}$$
+          $$C(q,\dot{q}) = \begin{bmatrix} -m_2 l_1 l_2(2\dot{\theta}_1\dot{\theta}_2 + \dot{\theta}_2^2)\sin\theta_2 \\ m_2 l_1 l_2\dot{\theta}_1^2\sin\theta_2 \end{bmatrix}, \qquad G(q) = \begin{bmatrix} (m_1+m_2)gl_1\cos\theta_1 + m_2 g l_2\cos(\theta_1+\theta_2) \\ m_2 g l_2\cos(\theta_1+\theta_2) \end{bmatrix}$$
+        </div>
+
+        <h3 class="subsection-heading"><i class="fa-solid fa-water"></i> Slosh-Container Robot (Lateral Slosh Pendulum Analogy)</h3>
+        <div class="derivation-step" style="border-left-color: var(--accent-amber);">
+          Modeled as a moving rigid container mass $M_r = M_l + M_c + M_b$ at horizontal position $x$ with a pendulum bob of slosh mass $m_s$, length $l$, and slosh angle $\phi$:
+          $$X = l\sin\phi + x, \qquad Z = l - l\cos\phi$$
+          $$K = \frac{1}{2}M_r\dot{x}^2 + \frac{1}{2}m_s(\dot{X}^2 + \dot{Z}^2), \qquad P = m_s g l(1 - \cos\phi), \qquad L = K - P$$
+          With $q = [\phi,\; x]^T$ and $f = [0,\; f]^T$, Euler–Lagrange gives the <strong>2-DOF underactuated</strong> equations of motion:
+          $$m_s l\cos\phi\,\ddot{x} + m_s l^2\ddot{\phi} + c\dot{\phi} + m_s g l\sin\phi = 0$$
+          $$M\ddot{x} + m_s l\cos\phi\,\ddot{\phi} - m_s l\dot{\phi}^2\sin\phi = f$$
+        </div>
+      </section>
+
+      <!-- SECTION 9.2: LINEAR REGRESSION & OPTIMIZATION -->
+      <section id="linear-regression-ml">
+        <h2 class="section-heading">
+          <span class="sec-number">9.2</span> Mathematical Introduction to Linear Regression &amp; Optimization
+        </h2>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-blue);">
+          <strong>1. Problem Formulation:</strong><br>
+          Given 2D data generated by $y_i = \alpha_0 + \alpha_1 x_i + \mathcal{N}(0, \sigma^2)$, we fit $\hat{y}_i = \beta_0 + \beta_1 x_i$ by minimizing the Sum of Squared Errors (SSE):
+          $$\min_{\beta_0, \beta_1} h(\beta_0, \beta_1) = \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$$
+        </div>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-emerald); margin-top: 12px;">
+          <strong>2. Optimization &amp; Convexity:</strong><br>
+          &bull; <strong>Applications:</strong> Portfolio/stocks, industrial production, robotics &amp; control (minimizing distance, time, energy).<br>
+          &bull; <strong>Local Extrema:</strong> $x = c$ is a local maximum if $f'(c) = 0$ and $f''(c) &lt; 0$; local minimum if $f'(c) = 0$ and $f''(c) &gt; 0$.<br>
+          &bull; <strong>Convex Function:</strong> $f: \mathbb{R}^n \to \mathbb{R}$ is convex if its domain is a convex set and $\forall x, y$ and $\forall \lambda \in [0, 1]$:
+          $$f(\lambda x + (1-\lambda)y) \le \lambda f(x) + (1-\lambda)f(y)$$
+        </div>
+
+        <div class="derivation-step" style="border-left-color: var(--accent-coral); margin-top: 12px;">
+          <strong>3. Closed-Form Least Squares Proof:</strong><br>
+          Setting $\frac{\partial h}{\partial \beta_0} = 0$:
+          $$-2\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i) = 0 \implies \mathbf{\beta_0 = \bar{y} - \beta_1\bar{x}}$$
+          Setting $\frac{\partial h}{\partial \beta_1} = 0$ and substituting $\beta_0$:
+          $$-2\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)x_i = 0 \implies \beta_1 = \frac{\sum x_i y_i - \sum \bar{y} x_i}{\sum x_i^2 - \sum \bar{x} x_i}$$
+          Using $\sum \bar{x}\bar{y} = n\bar{x}\bar{y} = \sum \bar{x} y_i$ and $\sum \bar{x}^2 = n\bar{x}^2 = \sum \bar{x} x_i$, the numerator simplifies to $\sum (y_i - \bar{y})(x_i - \bar{x})$ and the denominator to $\sum (x_i - \bar{x})^2$:
+          $$\mathbf{\beta_1 = \frac{\sum_{i=1}^n (y_i - \bar{y})(x_i - \bar{x})}{\sum_{i=1}^n (x_i - \bar{x})^2}}$$
+        </div>
+      </section>
 
     </main>
   </div>
