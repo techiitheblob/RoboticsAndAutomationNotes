@@ -769,6 +769,26 @@
       margin-bottom: 34px;
     }
 
+  
+    .btn-important-active {
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #ffffff !important;
+      border-color: #d97706 !important;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+    body.important-only .nav-item:not(.is-important) {
+      display: none !important;
+    }
+    body.important-only .menu-chapter-title.chapter-empty-important {
+      display: none !important;
+    }
+    body.important-only main.content-container > section:not([data-important="true"]) {
+      display: none !important;
+    }
+    body.important-only .chapter-banner-hidden {
+      display: none !important;
+    }
+
   </style>
 </head>
 <body>
@@ -875,6 +895,9 @@
         <span class="current">Master Complete Textbook</span>
       </div>
       <div class="actions-group">
+        <button class="btn" id="importantFilterBtn" onclick="toggleImportantFilter()" style="border-color: rgba(245, 158, 11, 0.55); color: #f59e0b;">
+          <i class="fa-solid fa-star"></i> Important Only
+        </button>
         <button class="btn" id="themeToggleBtn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Dark Mode</button>
         <button class="btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Export / Print</button>
         <button class="btn btn-primary" onclick="scrollToSim()"><i class="fa-solid fa-play"></i> Launch Physics Engine</button>
@@ -5415,6 +5438,31 @@
             $$R_{xyz} = \begin{bmatrix} \cos\gamma & -\sin\gamma & 0 \\ \sin\gamma & \cos\gamma & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} \cos\beta & 0 & \sin\beta \\ 0 & 1 & 0 \\ -\sin\beta & 0 & \cos\beta \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\alpha & -\sin\alpha \\ 0 & \sin\alpha & \cos\alpha \end{bmatrix}$$
           </div>
         </div>
+
+        <!-- Combinations of Elementary Rotations (PDF 2 p. 23-24) -->
+        <div class="example-card" style="border-color: var(--accent-blue); margin-top: 22px;">
+          <div class="example-header">
+            <span class="example-badge" style="background: var(--accent-blue); color: #fff;">Lecture Examples (PDF 2 p. 23–24)</span>
+            <div class="example-title">Combinations of Elementary Rotations</div>
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-blue);">
+            <strong>1. Rotation about $\hat{z}_0$ by $\alpha$ followed by fixed-axis rotation about $\hat{x}_0$ by $\beta$:</strong>
+            $$R(\beta, \alpha) = R_x(\beta)\,R_z(\alpha) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \cos\beta & -\sin\beta \\ 0 & \sin\beta & \cos\beta \end{bmatrix} \begin{bmatrix} \cos\alpha & -\sin\alpha & 0 \\ \sin\alpha & \cos\alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-coral); margin-top: 12px;">
+            <strong>2. Fixed-Axis Sequence: (i) $\theta$ about $\hat{x}_0$, (ii) $\phi$ about $\hat{z}_0$, (iii) $\alpha$ about $\hat{y}_0$:</strong><br>
+            Pre-multiplying in fixed-frame order gives:
+            $$R_1^0 = R_y(\alpha)\,R_z(\phi)\,R_x(\theta)$$
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-emerald); margin-top: 12px;">
+            <strong>3. Numerical Example — Two $30^\circ$ Rotations (about $\hat{z}$ by $30^\circ$ and about $\hat{x}$ by $30^\circ$):</strong>
+            $$R_z(30^\circ) = \begin{bmatrix} 0.866 & -0.500 & 0 \\ 0.500 & 0.866 & 0 \\ 0 & 0 & 1 \end{bmatrix}, \qquad R_x(30^\circ) = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0.866 & -0.500 \\ 0 & 0.500 & 0.866 \end{bmatrix}$$
+            $$R_{\text{eq}} = R_z(30^\circ)\,R_x(30^\circ) = \begin{bmatrix} 0.866 & -0.433 & 0.250 \\ 0.500 & 0.750 & -0.433 \\ 0 & 0.500 & 0.866 \end{bmatrix}$$
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 4.7: SOLVED HOMOGENEOUS TRANSFORMATIONS & OPERATORS (NEW HANDWRITTEN PAGES 1, 2, 3 & 4) -->
@@ -6261,6 +6309,67 @@
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     document.querySelector('.main-wrapper')?.addEventListener('scroll', updateActiveNav, { passive: true });
     window.addEventListener('load', updateActiveNav);
+
+    /* --- Important Topics Only Filter Logic --- */
+    function initImportantFilterTags() {
+      const navItems = Array.from(document.querySelectorAll('.sidebar-menu .nav-item'));
+      navItems.forEach(item => {
+        if (item.querySelector('.nav-star')) {
+          item.classList.add('is-important');
+          const href = item.getAttribute('href') || '';
+          const id = href.startsWith('#') ? href.slice(1) : '';
+          const target = id ? document.getElementById(id) : null;
+          if (target) {
+            const sec = target.closest('section');
+            if (sec) sec.setAttribute('data-important', 'true');
+          }
+        }
+      });
+
+      // Mark chapter titles in sidebar that have zero important items
+      const menuChildren = Array.from(document.querySelectorAll('.sidebar-menu > *'));
+      let currentTitle = null;
+      let hasImp = false;
+      menuChildren.forEach(el => {
+        if (el.classList.contains('menu-chapter-title')) {
+          if (currentTitle && !hasImp) currentTitle.classList.add('chapter-empty-important');
+          currentTitle = el;
+          hasImp = false;
+        } else if (el.classList.contains('nav-item') && el.classList.contains('is-important')) {
+          hasImp = true;
+        }
+      });
+      if (currentTitle && !hasImp) currentTitle.classList.add('chapter-empty-important');
+
+      // Mark Chapter 6 banner as hidden in important-only mode (all its sections are non-important)
+      const ch6Banner = document.getElementById('dynamics-vs-kinematics')?.closest('div[id]') ||
+                        Array.from(document.querySelectorAll('.chapter-heading')).find(h => h.textContent.includes('Manipulator Dynamics'))?.parentElement;
+      if (ch6Banner) ch6Banner.classList.add('chapter-banner-hidden');
+    }
+
+    function applyImportantFilter(isOn) {
+      document.body.classList.toggle('important-only', isOn);
+      const btn = document.getElementById('importantFilterBtn');
+      if (btn) {
+        btn.classList.toggle('btn-important-active', isOn);
+        btn.innerHTML = isOn
+          ? '<i class="fa-solid fa-star"></i> Important Only: ON'
+          : '<i class="fa-solid fa-star"></i> Important Only';
+      }
+      lastActiveId = '';
+      updateActiveNav();
+    }
+
+    function toggleImportantFilter() {
+      const isOn = !document.body.classList.contains('important-only');
+      localStorage.setItem('important_only_mode', isOn ? '1' : '0');
+      applyImportantFilter(isOn);
+    }
+
+    initImportantFilterTags();
+    if (localStorage.getItem('important_only_mode') === '1') {
+      applyImportantFilter(true);
+    }
 
     document.addEventListener("DOMContentLoaded", function() {
       if (window.renderMathInElement) {
