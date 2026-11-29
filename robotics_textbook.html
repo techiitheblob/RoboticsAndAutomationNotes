@@ -6266,13 +6266,15 @@
     /* --- Dynamic Scroll-Based Sidebar Highlight & Auto-Sync (ScrollSpy) --- */
     let lastActiveId = '';
     function updateActiveNav() {
+      const importantOnly = document.body.classList.contains('important-only');
       const navLinks = Array.from(document.querySelectorAll('.sidebar-menu .nav-item'));
       const targets = navLinks
+        .filter(link => !importantOnly || link.classList.contains('is-important'))
         .map(link => {
           const href = link.getAttribute('href') || '';
           const id = href.startsWith('#') ? href.slice(1) : '';
           const el = id ? document.getElementById(id) : null;
-          return el ? { id, el, link } : null;
+          return (el && el.getClientRects().length > 0) ? { id, el, link } : null;
         })
         .filter(Boolean);
 
