@@ -714,9 +714,18 @@
     }
     .nav-star {
       color: #f59e0b;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       margin-left: auto;
-      padding-left: 6px;
+      padding-left: 8px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .nav-item.active {
+      background: rgba(56, 189, 248, 0.16) !important;
+      color: #38bdf8 !important;
+      font-weight: 700 !important;
+      border-left: 4px solid #38bdf8 !important;
+      border-radius: 6px;
     }
     .assignment-box {
       border: 2px solid #8b5cf6;
@@ -779,7 +788,7 @@
       <div class="menu-chapter-title">Chapter 1: Basic Elements</div>
       <a href="#overview" class="nav-item active"><i class="fa-solid fa-book-open"></i> 1.1 Overview</a>
       <a href="#translational" class="nav-item"><i class="fa-solid fa-arrows-left-right"></i> 1.2 Translational Elements</a>
-      <a href="#rotational" class="nav-item"><i class="fa-solid fa-rotate-right"></i> 1.3 Rotational Elements</a>
+      <a href="#rotational" class="nav-item"><i class="fa-solid fa-rotate-right"></i> 1.3 Rotational Elements <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#translational-modeling" class="nav-item"><i class="fa-solid fa-calculator"></i> 1.4 Parallel Spring-Mass System</a>
       <a href="#analogies" class="nav-item"><i class="fa-solid fa-bolt"></i> 1.5 Mechanical-Electrical Analogies</a>
       <a href="#differential-eq" class="nav-item"><i class="fa-solid fa-list-check"></i> 1.6 Universal Modeling Protocol</a>
@@ -787,55 +796,55 @@
       <a href="#cheatsheet" class="nav-item"><i class="fa-solid fa-table"></i> 1.8 Master Summary & SI Units</a>
 
       <div class="menu-chapter-title">Chapter 2: Advanced Dynamic Systems</div>
-      <a href="#rotational-system" class="nav-item"><i class="fa-solid fa-compact-disc"></i> 2.1 Rotational System Derivation</a>
-      <a href="#rotational-worked-example" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 2.1.1 Laplace & Euler Derivation</a>
-      <a href="#gantry-intro" class="nav-item"><i class="fa-solid fa-dolly"></i> 2.2 Gantry Robot Overview</a>
-      <a href="#gantry-modeling" class="nav-item"><i class="fa-solid fa-diagram-project"></i> 2.3 Non-Linear Gantry Modeling</a>
-      <a href="#gantry-fbd" class="nav-item"><i class="fa-solid fa-project-diagram"></i> 2.3.1 Gantry FBD Diagrams</a>
+      <a href="#rotational-system" class="nav-item"><i class="fa-solid fa-compact-disc"></i> 2.1 Rotational System Derivation <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#rotational-worked-example" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 2.1.1 Laplace & Euler Derivation <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#gantry-intro" class="nav-item"><i class="fa-solid fa-dolly"></i> 2.2 Gantry Robot Overview <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#gantry-modeling" class="nav-item"><i class="fa-solid fa-diagram-project"></i> 2.3 Non-Linear Gantry Modeling <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#gantry-fbd" class="nav-item"><i class="fa-solid fa-project-diagram"></i> 2.3.1 Gantry FBD Diagrams <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#gantry-simulator" class="nav-item"><i class="fa-solid fa-gamepad"></i> 2.4 Interactive Gantry Simulator</a>
 
       <div class="menu-chapter-title">Chapter 3: Robot Anatomy & Kinematics</div>
-      <a href="#robot-foundations" class="nav-item"><i class="fa-solid fa-robot"></i> 3.1 Robot Fundamentals & Asimov Laws</a>
-      <a href="#robot-generations" class="nav-item"><i class="fa-solid fa-timeline"></i> 3.2 4 Generations of Robotics</a>
+      <a href="#robot-foundations" class="nav-item"><i class="fa-solid fa-robot"></i> 3.1 Robot Fundamentals & Asimov Laws <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#robot-generations" class="nav-item"><i class="fa-solid fa-timeline"></i> 3.2 4 Generations of Robotics <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#robot-anatomy" class="nav-item"><i class="fa-solid fa-bone"></i> 3.3 Robot Anatomy, DOF & Joints <span class="nav-star" title="Important for End-Sem">★</span></a>
-      <a href="#joint-taxonomy" class="nav-item"><i class="fa-solid fa-gears"></i> 3.3.1 Taxonomy of Kinematic Joints</a>
-      <a href="#robot-workspaces" class="nav-item"><i class="fa-solid fa-cubes"></i> 3.3.2 Robot Workspaces (Cartesian, Cylindrical, Polar)</a>
+      <a href="#joint-taxonomy" class="nav-item"><i class="fa-solid fa-gears"></i> 3.3.1 Taxonomy of Kinematic Joints <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#robot-workspaces" class="nav-item"><i class="fa-solid fa-cubes"></i> 3.3.2 Robot Workspaces (Cartesian, Cylindrical, Polar) <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#forward-kinematics" class="nav-item"><i class="fa-solid fa-route"></i> 3.4 Forward Kinematics Derivation <span class="nav-star" title="Important for End-Sem">★</span></a>
-      <a href="#fk-example" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.5 Solved 2-Link Kinematics & Sim</a>
-      <a href="#fk-3dof-spatial" class="nav-item"><i class="fa-solid fa-cube"></i> 3.6 3-DOF Spatial Arm Kinematics</a>
-      <a href="#serial-chain-concatenation" class="nav-item"><i class="fa-solid fa-link"></i> 3.7 Matrix Concatenation ($T_0^n$)</a>
-      <a href="#dh-parameters-intro" class="nav-item"><i class="fa-solid fa-sliders"></i> 3.8 Denavit-Hartenberg (D-H) Intro</a>
-      <a href="#dh-elementary-matrices" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 3.8.1 4 Elementary Matrices</a>
-      <a href="#dh-rules-application" class="nav-item"><i class="fa-solid fa-list-check"></i> 3.8.2 Why D-H & Application Rules</a>
-      <a href="#dh-common-configs" class="nav-item"><i class="fa-solid fa-diagram-project"></i> 3.8.3 Common Joint Configurations</a>
-      <a href="#dh-assignment-algorithm" class="nav-item"><i class="fa-solid fa-stairs"></i> 3.9 D-H Frame Assignment Algorithm</a>
-      <a href="#dh-example-rrr" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.10 Worked Ex 1: 3-DOF Revolute Arm (RRR)</a>
-      <a href="#dh-example-rrp" class="nav-item"><i class="fa-solid fa-expand"></i> 3.11 Worked Ex 2: 3-DOF Prismatic Arm (RRP)</a>
+      <a href="#fk-example" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.5 Solved 2-Link Kinematics & Sim <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#fk-3dof-spatial" class="nav-item"><i class="fa-solid fa-cube"></i> 3.6 3-DOF Spatial Arm Kinematics <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#serial-chain-concatenation" class="nav-item"><i class="fa-solid fa-link"></i> 3.7 Matrix Concatenation ($T_0^n$) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-parameters-intro" class="nav-item"><i class="fa-solid fa-sliders"></i> 3.8 Denavit-Hartenberg (D-H) Intro <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-elementary-matrices" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 3.8.1 4 Elementary Matrices <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-rules-application" class="nav-item"><i class="fa-solid fa-list-check"></i> 3.8.2 Why D-H & Application Rules <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-common-configs" class="nav-item"><i class="fa-solid fa-diagram-project"></i> 3.8.3 Common Joint Configurations <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-assignment-algorithm" class="nav-item"><i class="fa-solid fa-stairs"></i> 3.9 D-H Frame Assignment Algorithm <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-example-rrr" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.10 Worked Ex 1: 3-DOF Revolute Arm (RRR) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#dh-example-rrp" class="nav-item"><i class="fa-solid fa-expand"></i> 3.11 Worked Ex 2: 3-DOF Prismatic Arm (RRP) <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#robotics-roadmap" class="nav-item"><i class="fa-solid fa-map-location-dot"></i> 3.12 Core Pillars of Robotics Roadmap</a>
-      <a href="#ik-intro" class="nav-item"><i class="fa-solid fa-backward-step"></i> 3.13 Inverse Kinematics (IK) Intro</a>
-      <a href="#ik-analytical" class="nav-item"><i class="fa-solid fa-compass-drafting"></i> 3.14 Analytical IK (Algebraic & Geometric)</a>
-      <a href="#ik-numerical" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.15 Numerical Optimization Methods</a>
+      <a href="#ik-intro" class="nav-item"><i class="fa-solid fa-backward-step"></i> 3.13 Inverse Kinematics (IK) Intro <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#ik-analytical" class="nav-item"><i class="fa-solid fa-compass-drafting"></i> 3.14 Analytical IK (Algebraic & Geometric) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#ik-numerical" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.15 Numerical Optimization Methods <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#ik-simulator" class="nav-item"><i class="fa-solid fa-gamepad"></i> 3.16 Interactive IK Arm Simulator</a>
       <a href="#ik-3link-redundant" class="nav-item"><i class="fa-solid fa-link-slash"></i> 3.17 3-Link Redundant Arm IK</a>
-      <a href="#ik-dimensionality" class="nav-item"><i class="fa-solid fa-scale-balanced"></i> 3.18 System Dimensionality ($m$ vs $n$)</a>
-      <a href="#ik-gradient-descent" class="nav-item"><i class="fa-solid fa-chart-line-down"></i> 3.19 Gradient Descent Optimization</a>
+      <a href="#ik-dimensionality" class="nav-item"><i class="fa-solid fa-scale-balanced"></i> 3.18 System Dimensionality ($m$ vs $n$) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#ik-gradient-descent" class="nav-item"><i class="fa-solid fa-chart-line-down"></i> 3.19 Gradient Descent Optimization <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#ik-gradient-derivation" class="nav-item"><i class="fa-solid fa-gears"></i> 3.20 Step-by-Step Gradient Descent IK</a>
-      <a href="#ik-solved-problem" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 3.21 Solved Ex: Gradient Descent Numerical IK</a>
+      <a href="#ik-solved-problem" class="nav-item"><i class="fa-solid fa-square-root-variable"></i> 3.21 Solved Ex: Gradient Descent Numerical IK <span class="nav-star" title="Important for End-Sem">★</span></a>
 
       <div class="menu-chapter-title">Chapter 4: Reference Frames & Transformations</div>
       <a href="#3d-pose" class="nav-item"><i class="fa-solid fa-crosshairs"></i> 4.1 3D Pose & Vector Subtraction</a>
       <a href="#frame-transformations" class="nav-item"><i class="fa-solid fa-arrows-spin"></i> 4.2 Relative Reference Frames & Orthonormal Basis</a>
       <a href="#case-study-transformations" class="nav-item"><i class="fa-solid fa-diagram-next"></i> 4.3 Multi-Frame Robot Navigation Case Study</a>
-      <a href="#rotation-matrix-properties" class="nav-item"><i class="fa-solid fa-cubes-stacked"></i> 4.4 Rotation Matrix Derivation & 5 Properties</a>
-      <a href="#3d-rotation-matrices" class="nav-item"><i class="fa-solid fa-cube"></i> 4.5 3D Elementary Rotation Matrices ($R_z, R_y, R_x$)</a>
-      <a href="#rot-examples-mapping" class="nav-item"><i class="fa-solid fa-calculator"></i> 4.6 Worked Examples & Fixed-Axis Rotations</a>
-      <a href="#homogeneous-transform-solved" class="nav-item"><i class="fa-solid fa-table-cells-large"></i> 4.7 Solved Homogeneous Transformations ($4 \times 4$) & Operators</a>
+      <a href="#rotation-matrix-properties" class="nav-item"><i class="fa-solid fa-cubes-stacked"></i> 4.4 Rotation Matrix Derivation & 5 Properties <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#3d-rotation-matrices" class="nav-item"><i class="fa-solid fa-cube"></i> 4.5 3D Elementary Rotation Matrices ($R_z, R_y, R_x$) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#rot-examples-mapping" class="nav-item"><i class="fa-solid fa-calculator"></i> 4.6 Worked Examples & Fixed-Axis Rotations <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#homogeneous-transform-solved" class="nav-item"><i class="fa-solid fa-table-cells-large"></i> 4.7 Solved Homogeneous Transformations ($4 \times 4$) & Operators <span class="nav-star" title="Important for End-Sem">★</span></a>
 
       <div class="menu-chapter-title">Chapter 5: Trajectory Planning & Generation</div>
-      <a href="#trajectory-intro" class="nav-item"><i class="fa-solid fa-route"></i> 5.1 Trajectory Fundamentals & Schemes</a>
+      <a href="#trajectory-intro" class="nav-item"><i class="fa-solid fa-route"></i> 5.1 Trajectory Fundamentals & Schemes <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#cubic-polynomials" class="nav-item"><i class="fa-solid fa-bezier-curve"></i> 5.2 Cubic Polynomial Trajectories ($3^{\text{rd}}$ Order) <span class="nav-star" title="Important for End-Sem">★</span></a>
-      <a href="#parabolic-blends" class="nav-item"><i class="fa-solid fa-chart-line"></i> 5.3 Linear Segments with Parabolic Blends (LSPB)</a>
-      <a href="#trajectory-worked-ex" class="nav-item"><i class="fa-solid fa-calculator"></i> 5.4 Worked Ex: Via-Point Trajectory Generation</a>
+      <a href="#parabolic-blends" class="nav-item"><i class="fa-solid fa-chart-line"></i> 5.3 Linear Segments with Parabolic Blends (LSPB) <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#trajectory-worked-ex" class="nav-item"><i class="fa-solid fa-calculator"></i> 5.4 Worked Ex: Via-Point Trajectory Generation <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#trajectory-simulator" class="nav-item"><i class="fa-solid fa-gamepad"></i> 5.5 Interactive Trajectory Sim & Grapher</a>
 
       <div class="menu-chapter-title">Chapter 6: Dynamic Modeling of Robots</div>
@@ -848,8 +857,8 @@
 
       <div class="menu-chapter-title">Chapter 8: Robotic Sensors & Vision</div>
       <a href="#robotic-sensors" class="nav-item"><i class="fa-solid fa-microchip"></i> 8.1 Robotic Sensors (Acoustic, Optic, Force, Encoders) <span class="nav-star" title="Important for End-Sem">★</span></a>
-      <a href="#robotic-vision" class="nav-item"><i class="fa-solid fa-eye"></i> 8.2 Robotic Vision & Visual Guidance</a>
-      <a href="#image-processing" class="nav-item"><i class="fa-solid fa-image"></i> 8.3 Image Processing (Segmentation & Features)</a>
+      <a href="#robotic-vision" class="nav-item"><i class="fa-solid fa-eye"></i> 8.2 Robotic Vision & Visual Guidance <span class="nav-star" title="Important for End-Sem">★</span></a>
+      <a href="#image-processing" class="nav-item"><i class="fa-solid fa-image"></i> 8.3 Image Processing (Segmentation & Features) <span class="nav-star" title="Important for End-Sem">★</span></a>
     </div>
   </aside>
 
@@ -890,15 +899,15 @@
         </div>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:8px 20px; font-size:0.9rem;">
           <div>1. <a href="#robot-anatomy" style="color:inherit;">Robots, basics, categories &amp; types of joints</a></div>
-          <div>2. <a href="#rotational-modeling" style="color:inherit;">Mathematical modelling of rotational system &amp; numerical</a></div>
-          <div>3. <a href="#gantry-robot" style="color:inherit;">Definition &amp; application of Gantry robot</a></div>
-          <div>4. <a href="#rotation-matrices" style="color:inherit;">Rotation matrix &amp; their properties</a></div>
-          <div>5. <a href="#homogeneous-transforms" style="color:inherit;">Transformation matrix ($4\times 4$ homogeneous)</a></div>
+          <div>2. <a href="#rotational-system" style="color:inherit;">Mathematical modelling of rotational system &amp; numerical</a></div>
+          <div>3. <a href="#gantry-intro" style="color:inherit;">Definition &amp; application of Gantry robot</a></div>
+          <div>4. <a href="#rotation-matrix-properties" style="color:inherit;">Rotation matrix &amp; their properties</a></div>
+          <div>5. <a href="#homogeneous-transform-solved" style="color:inherit;">Transformation matrix ($4\times 4$ homogeneous)</a></div>
           <div>6. <a href="#forward-kinematics" style="color:inherit;">Forward kinematics: Geometric approach</a></div>
-          <div>7. <a href="#dh-convention" style="color:inherit;">Forward kinematics: Link &amp; Joint parameters</a></div>
-          <div>8. <a href="#dh-rrr-example" style="color:inherit;">Denavit–Hartenberg &amp; its numericals (+ Assignment Q2)</a></div>
-          <div>9. <a href="#inverse-kinematics" style="color:inherit;">Inverse kinematics: Geometric, Algebraic &amp; Numerical</a></div>
-          <div>10. <a href="#gradient-descent-ik" style="color:inherit;">IK: Gradient Descent &amp; Newton–Raphson methods</a></div>
+          <div>7. <a href="#dh-parameters-intro" style="color:inherit;">Forward kinematics: Link &amp; Joint parameters</a></div>
+          <div>8. <a href="#dh-example-rrr" style="color:inherit;">Denavit–Hartenberg &amp; its numericals (+ Assignment Q2)</a></div>
+          <div>9. <a href="#ik-intro" style="color:inherit;">Inverse kinematics: Geometric, Algebraic &amp; Numerical</a></div>
+          <div>10. <a href="#ik-solved-problem" style="color:inherit;">IK: Gradient Descent &amp; Newton–Raphson methods</a></div>
           <div>11. <a href="#robotic-sensors" style="color:inherit;">Robot sensors, vision, SLAM &amp; odometry (+ Assignment Q3)</a></div>
           <div>12. <a href="#cubic-polynomials" style="color:inherit;">Trajectory planning: theory &amp; numerical (+ Assignment Q1)</a></div>
         </div>
@@ -6205,32 +6214,48 @@
 
     initTheme();
 
-    /* --- Dynamic Scroll-Based Sidebar Highlight (ScrollSpy) --- */
+    /* --- Dynamic Scroll-Based Sidebar Highlight & Auto-Sync (ScrollSpy) --- */
+    let lastActiveId = '';
     function updateActiveNav() {
-      const sections = document.querySelectorAll('section[id], div[id]');
-      const navLinks = document.querySelectorAll('.sidebar-menu .nav-item');
-      let currentSectionId = '';
-      const scrollPosition = window.scrollY + 140;
+      const navLinks = Array.from(document.querySelectorAll('.sidebar-menu .nav-item'));
+      const targets = navLinks
+        .map(link => {
+          const href = link.getAttribute('href') || '';
+          const id = href.startsWith('#') ? href.slice(1) : '';
+          const el = id ? document.getElementById(id) : null;
+          return el ? { id, el, link } : null;
+        })
+        .filter(Boolean);
 
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-          currentSectionId = section.getAttribute('id');
+      if (!targets.length) return;
+
+      let activeItem = targets[0];
+      for (const item of targets) {
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top <= 160) {
+          activeItem = item;
         }
-      });
+      }
 
-      if (currentSectionId) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + currentSectionId) {
-            link.classList.add('active');
+      if (activeItem && activeItem.id !== lastActiveId) {
+        lastActiveId = activeItem.id;
+        navLinks.forEach(link => link.classList.remove('active'));
+        activeItem.link.classList.add('active');
+
+        // Smoothly keep the active topic visible inside the left sidebar
+        const sidebarMenu = document.querySelector('.sidebar-menu');
+        if (sidebarMenu) {
+          const linkRect = activeItem.link.getBoundingClientRect();
+          const menuRect = sidebarMenu.getBoundingClientRect();
+          if (linkRect.top < menuRect.top + 24 || linkRect.bottom > menuRect.bottom - 24) {
+            activeItem.link.scrollIntoView({ block: 'center', behavior: 'smooth' });
           }
-        });
+        }
       }
     }
 
-    window.addEventListener('scroll', updateActiveNav);
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    document.querySelector('.main-wrapper')?.addEventListener('scroll', updateActiveNav, { passive: true });
     window.addEventListener('load', updateActiveNav);
 
     document.addEventListener("DOMContentLoaded", function() {
