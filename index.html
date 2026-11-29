@@ -695,6 +695,70 @@
         margin-left: 0;
       }
     }
+  
+    .important-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 10px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
+    .nav-star {
+      color: #f59e0b;
+      font-size: 0.72rem;
+      margin-left: auto;
+      padding-left: 6px;
+    }
+    .assignment-box {
+      border: 2px solid #8b5cf6;
+      background: rgba(139, 92, 246, 0.06);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 28px 0;
+    }
+    .assignment-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .assignment-badge {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .endsem-notice {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(245, 158, 11, 0.10));
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-left: 5px solid #ef4444;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .important-topics-hub {
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 34px;
+    }
+
   </style>
 </head>
 <body>
@@ -733,10 +797,10 @@
       <div class="menu-chapter-title">Chapter 3: Robot Anatomy & Kinematics</div>
       <a href="#robot-foundations" class="nav-item"><i class="fa-solid fa-robot"></i> 3.1 Robot Fundamentals & Asimov Laws</a>
       <a href="#robot-generations" class="nav-item"><i class="fa-solid fa-timeline"></i> 3.2 4 Generations of Robotics</a>
-      <a href="#robot-anatomy" class="nav-item"><i class="fa-solid fa-bone"></i> 3.3 Robot Anatomy, DOF & Joints</a>
+      <a href="#robot-anatomy" class="nav-item"><i class="fa-solid fa-bone"></i> 3.3 Robot Anatomy, DOF & Joints <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#joint-taxonomy" class="nav-item"><i class="fa-solid fa-gears"></i> 3.3.1 Taxonomy of Kinematic Joints</a>
       <a href="#robot-workspaces" class="nav-item"><i class="fa-solid fa-cubes"></i> 3.3.2 Robot Workspaces (Cartesian, Cylindrical, Polar)</a>
-      <a href="#forward-kinematics" class="nav-item"><i class="fa-solid fa-route"></i> 3.4 Forward Kinematics Derivation</a>
+      <a href="#forward-kinematics" class="nav-item"><i class="fa-solid fa-route"></i> 3.4 Forward Kinematics Derivation <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#fk-example" class="nav-item"><i class="fa-solid fa-calculator"></i> 3.5 Solved 2-Link Kinematics & Sim</a>
       <a href="#fk-3dof-spatial" class="nav-item"><i class="fa-solid fa-cube"></i> 3.6 3-DOF Spatial Arm Kinematics</a>
       <a href="#serial-chain-concatenation" class="nav-item"><i class="fa-solid fa-link"></i> 3.7 Matrix Concatenation ($T_0^n$)</a>
@@ -769,7 +833,7 @@
 
       <div class="menu-chapter-title">Chapter 5: Trajectory Planning & Generation</div>
       <a href="#trajectory-intro" class="nav-item"><i class="fa-solid fa-route"></i> 5.1 Trajectory Fundamentals & Schemes</a>
-      <a href="#cubic-polynomials" class="nav-item"><i class="fa-solid fa-bezier-curve"></i> 5.2 Cubic Polynomial Trajectories ($3^{\text{rd}}$ Order)</a>
+      <a href="#cubic-polynomials" class="nav-item"><i class="fa-solid fa-bezier-curve"></i> 5.2 Cubic Polynomial Trajectories ($3^{\text{rd}}$ Order) <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#parabolic-blends" class="nav-item"><i class="fa-solid fa-chart-line"></i> 5.3 Linear Segments with Parabolic Blends (LSPB)</a>
       <a href="#trajectory-worked-ex" class="nav-item"><i class="fa-solid fa-calculator"></i> 5.4 Worked Ex: Via-Point Trajectory Generation</a>
       <a href="#trajectory-simulator" class="nav-item"><i class="fa-solid fa-gamepad"></i> 5.5 Interactive Trajectory Sim & Grapher</a>
@@ -780,13 +844,10 @@
       <a href="#lagrangian-mechanics" class="nav-item"><i class="fa-solid fa-atom"></i> 6.3 Euler-Lagrange Formulation</a>
       <a href="#newton-euler-mechanics" class="nav-item"><i class="fa-solid fa-calculator"></i> 6.4 Newton-Euler Recursive Dynamics</a>
 
-      <div class="menu-chapter-title">Chapter 7: Path Planning & Avoidance</div>
-      <a href="#path-planning-intro" class="nav-item"><i class="fa-solid fa-map"></i> 7.1 Path Planning vs Trajectory Planning</a>
-      <a href="#c-space-obstacles" class="nav-item"><i class="fa-solid fa-draw-polygon"></i> 7.2 Configuration Space (C-Space)</a>
-      <a href="#planning-algorithms" class="nav-item"><i class="fa-solid fa-diagram-project"></i> 7.3 Graph Search, RRT & Potential Fields</a>
+
 
       <div class="menu-chapter-title">Chapter 8: Robotic Sensors & Vision</div>
-      <a href="#robotic-sensors" class="nav-item"><i class="fa-solid fa-microchip"></i> 8.1 Robotic Sensors (Acoustic, Optic, Force, Encoders)</a>
+      <a href="#robotic-sensors" class="nav-item"><i class="fa-solid fa-microchip"></i> 8.1 Robotic Sensors (Acoustic, Optic, Force, Encoders) <span class="nav-star" title="Important for End-Sem">★</span></a>
       <a href="#robotic-vision" class="nav-item"><i class="fa-solid fa-eye"></i> 8.2 Robotic Vision & Visual Guidance</a>
       <a href="#image-processing" class="nav-item"><i class="fa-solid fa-image"></i> 8.3 Image Processing (Segmentation & Features)</a>
     </div>
@@ -812,6 +873,41 @@
 
     <!-- Main Reading Area -->
     <main class="content-container">
+
+      <!-- END-SEM IMPORTANT NOTICE & SYLLABUS HUB -->
+      <div class="endsem-notice">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:#ef4444; margin-bottom:8px;">
+          <i class="fa-solid fa-bullhorn"></i> End-Semester Exam Notice: Path Planning Excluded
+        </div>
+        <p style="margin:0; font-size:0.95rem; line-height:1.6;">
+          <strong>Path Planning is NOT part of the End-Sem syllabus.</strong> Accordingly, Chapter 7 (Path Planning, Configuration Space, Dijkstra, A*, RRT, Potential Fields) and Internal Assessment Questions <strong>Q4, Q5, and Q6</strong> have been removed from these notes. Focus on the <strong>★ Important Topics</strong> and inline <strong>Internal Assessment Q1–Q3</strong> below.
+        </p>
+      </div>
+
+      <div class="important-topics-hub">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.08rem; color:#f59e0b; margin-bottom:12px;">
+          <i class="fa-solid fa-star"></i> Important Topics for Industrial Automation &amp; Robotics (End-Sem)
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:8px 20px; font-size:0.9rem;">
+          <div>1. <a href="#robot-anatomy" style="color:inherit;">Robots, basics, categories &amp; types of joints</a></div>
+          <div>2. <a href="#rotational-modeling" style="color:inherit;">Mathematical modelling of rotational system &amp; numerical</a></div>
+          <div>3. <a href="#gantry-robot" style="color:inherit;">Definition &amp; application of Gantry robot</a></div>
+          <div>4. <a href="#rotation-matrices" style="color:inherit;">Rotation matrix &amp; their properties</a></div>
+          <div>5. <a href="#homogeneous-transforms" style="color:inherit;">Transformation matrix ($4\times 4$ homogeneous)</a></div>
+          <div>6. <a href="#forward-kinematics" style="color:inherit;">Forward kinematics: Geometric approach</a></div>
+          <div>7. <a href="#dh-convention" style="color:inherit;">Forward kinematics: Link &amp; Joint parameters</a></div>
+          <div>8. <a href="#dh-rrr-example" style="color:inherit;">Denavit–Hartenberg &amp; its numericals (+ Assignment Q2)</a></div>
+          <div>9. <a href="#inverse-kinematics" style="color:inherit;">Inverse kinematics: Geometric, Algebraic &amp; Numerical</a></div>
+          <div>10. <a href="#gradient-descent-ik" style="color:inherit;">IK: Gradient Descent &amp; Newton–Raphson methods</a></div>
+          <div>11. <a href="#robotic-sensors" style="color:inherit;">Robot sensors, vision, SLAM &amp; odometry (+ Assignment Q3)</a></div>
+          <div>12. <a href="#cubic-polynomials" style="color:inherit;">Trajectory planning: theory &amp; numerical (+ Assignment Q1)</a></div>
+        </div>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(245,158,11,0.25); font-size:0.9rem;">
+          <strong><i class="fa-solid fa-book"></i> Recommended Textbooks:</strong>
+          &nbsp; (1) <em>Introduction to Robotics: Mechanics and Control</em> — <strong>John J. Craig</strong> &nbsp;|&nbsp;
+          (2) <em>Robotics and Control</em> — <strong>R. K. Mittal &amp; I. J. Nagrath</strong>
+        </div>
+      </div>
 
       <!-- CHAPTER 1 BANNER -->
       <div id="overview">
@@ -1381,7 +1477,7 @@
       <!-- SECTION 2.1: ROTATIONAL SYSTEM DERIVATION -->
       <section>
         <h2 class="section-heading">
-          <span class="sec-number">2.1</span> Mathematical Modeling of a Rotational System
+          <span class="sec-number">2.1</span> Mathematical Modeling of a Rotational System <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           Consider a rotational system consisting of a rotating disc of mass moment of inertia $J$, connected to a fixed wall via a shaft of torsional stiffness $K$. The disc rotates inside a viscous fluid medium with viscous friction coefficient $f$, driven by an applied external torque $T(t)$.
@@ -1447,7 +1543,7 @@
                   <!-- SECTION 2.2: GANTRY ROBOT OVERVIEW & INDUSTRIAL MECHANISM -->
       <section id="gantry-intro">
         <h2 class="section-heading">
-          <span class="sec-number">2.2</span> Gantry (Cartesian) Robot Industrial Architecture & Applications
+          <span class="sec-number">2.2</span> Gantry (Cartesian) Robot Industrial Architecture & Applications <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           A <strong>Gantry Robot</strong> (also known as a Cartesian Crane Robot) is an industrial manipulator mounted upon an overhead framework that travels across orthogonal Cartesian axes ($(x, y, z)$).
@@ -1812,7 +1908,7 @@
       <!-- SECTION 3.1: ROBOT DEFINITION & ASIMOV'S LAWS -->
       <section>
         <h2 class="section-heading">
-          <span class="sec-number">3.1</span> What is a Robot? & Asimov's 3 Laws of Robotics
+          <span class="sec-number">3.1</span> What is a Robot? & Asimov's 3 Laws of Robotics <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           A <strong>Robot</strong> is a programmable, often autonomous or semi-autonomous machine designed to scan its environment, process that information, and perform physical tasks without human intervention. A robot consists of three primary functional subsystems:
@@ -1899,7 +1995,7 @@
       <!-- SECTION 3.3: ROBOT ANATOMY & DOF -->
       <section id="robot-anatomy">
         <h2 class="section-heading">
-          <span class="sec-number">3.3</span> Robot Anatomy, Kinematic Chains & Joint Classifications
+          <span class="sec-number">3.3</span> Robot Anatomy, Kinematic Chains & Joint Classifications <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           <strong>Robot Anatomy:</strong> Refers to the physical, mechanical structure of a robot that determines how the robot moves and what position/orientations it can reach in space. It consists of rigid <em>links</em>, kinematic <em>joints</em>, a <em>base anchor</em>, and an <em>end-effector</em> tool.
@@ -1925,6 +2021,7 @@
           <li style="margin-bottom: 6px;"><strong>Unconstrained Rigid Body in 3D Space:</strong> Has <strong>6 DOF</strong> (3 Translations $x, y, z$ + 3 Rotations $\text{roll, pitch, yaw}$).</li>
           <li style="margin-bottom: 6px;"><strong>Object in 2D Space:</strong> Has <strong>3 DOF</strong> (2 Translations $x, y$ + 1 Rotation $\theta$).</li>
           <li><strong>$n$-DOF Manipulator:</strong> Requires $n$ independent joint-link variables to specify the pose of each link, joint, and end-effector in space.</li>
+          <li style="margin-top: 6px;"><strong>Multi-DOF Joint Decomposition ($M$-DOF):</strong> A joint with $M$ degrees of freedom can be modeled as <strong>$M$ joints with 1-DOF each</strong> connected by <strong>$(M - 1)$ links of zero length</strong> (e.g., a 2-DOF Universal joint = two 1-DOF revolute joints with zero-length link; a 3-DOF Ball/Spherical joint = three 1-DOF revolute joints with two zero-length links).</li>
         </ul>
 
         <!-- SECTION 3.3.1: TAXONOMY OF KINEMATIC JOINTS (NEW HANDWRITTEN PAGES 4 & 5) -->
@@ -2102,7 +2199,7 @@
       <!-- SECTION 3.4: FORWARD KINEMATICS DERIVATION -->
       <section id="forward-kinematics">
         <h2 class="section-heading">
-          <span class="sec-number">3.4</span> Forward Kinematics of a 2-Link Planar Manipulator
+          <span class="sec-number">3.4</span> Forward Kinematics of a 2-Link Planar Manipulator <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           <strong>Forward Kinematics</strong> is the mathematical process of computing the absolute position and orientation of the robot's end-effector tip $(x, y, \psi)$ given known joint parameters $q = [q_1, q_2]^T$ and link lengths $(L_1, L_2)$.
@@ -2404,7 +2501,7 @@
       <!-- SECTION 3.8: INTRODUCTION TO DENAVIT-HARTENBERG (D-H) PARAMETERS -->
       <section id="dh-parameters-intro">
         <h2 class="section-heading">
-          <span class="sec-number">3.8</span> Introduction to Denavit-Hartenberg (D-H) 4-Parameter Convention
+          <span class="sec-number">3.8</span> Introduction to Denavit-Hartenberg (D-H) 4-Parameter Convention <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           The <strong>Denavit-Hartenberg (D-H) Convention</strong> is the universal standard tool for systematically modeling forward kinematics of any serial robotic manipulator chain using a minimum of <strong>4 parameters per link</strong>.
@@ -2914,7 +3011,7 @@
       <!-- SECTION 3.10: WORKED EXAMPLE 1 — 3-DOF REVOLUTE (RRR) MANIPULATOR (HANDWRITTEN PAGE 1) -->
       <section id="dh-example-rrr">
         <h2 class="section-heading">
-          <span class="sec-number">3.10</span> Worked Exam Problem: Forward Kinematics of a 3-DOF Revolute (RRR) Manipulator via D-H Matrix Method
+          <span class="sec-number">3.10</span> Worked Exam Problem: Forward Kinematics of a 3-DOF Revolute (RRR) Manipulator via D-H Matrix Method <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           Derive the step-by-step D-H parameter table and $4 \times 4$ homogeneous transformation matrices for a spatial <strong>3-DOF Articulated (RRR) Revolute Manipulator</strong> consisting of base vertical height $l_1$, upper arm length $l_2$, and forearm length $l_3$.
@@ -3727,6 +3824,166 @@
             $T_j^{j+1} = T_{Rz}(q_j) \cdot T_x(l_j)$
           </div>
         </div>
+
+        <div class="assignment-box" id="assignment-q2">
+          <div class="assignment-header">
+            <span class="assignment-badge"><i class="fa-solid fa-pen-to-square"></i> Internal Assessment Q2</span>
+            <strong style="font-size: 1.08rem;">D-H Parameter Tables for 2-DOF RP, 3-DOF RPP, and 3-DOF RRR Manipulators</strong>
+          </div>
+          <p style="font-size: 0.95rem;">
+            <strong>Question:</strong> Using the D-H convention followed in class, tabulate the D-H parameters ($\theta_i, d_i, a_i, \alpha_i$) for each manipulator below. (Complete matrix multiplication is not required.)
+          </p>
+
+          <!-- Q2(a) 2-DOF RP -->
+          <div class="example-card" style="margin-top: 16px;">
+            <div class="example-header">
+              <span class="example-badge">Q2(a)</span>
+              <div class="example-title">2-DOF Planar RP (Revolute–Prismatic) Manipulator</div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
+              <div class="diagram-container" style="margin:0; padding:12px;">
+                <svg viewBox="0 0 320 220" width="100%" height="200">
+                  <defs>
+                    <marker id="arr-dh1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+                    <marker id="arr-dh2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+                  </defs>
+                  <!-- Base -->
+                  <line x1="30" y1="185" x2="110" y2="185" stroke="#94a3b8" stroke-width="3"/>
+                  <circle cx="70" cy="165" r="14" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <circle cx="70" cy="165" r="3.5" fill="#38bdf8"/>
+                  <text x="20" y="160" fill="#94a3b8" font-size="11">Joint 1 (R)</text>
+                  <!-- Axes at base -->
+                  <line x1="70" y1="165" x2="160" y2="165" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-dh1)"/>
+                  <text x="164" y="169" fill="#38bdf8" font-size="11" font-weight="bold">x₀</text>
+                  <line x1="70" y1="165" x2="70" y2="85" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-dh1)"/>
+                  <text x="64" y="78" fill="#38bdf8" font-size="11" font-weight="bold">y₀ (z₀ out)</text>
+                  <!-- Link 1 sleeve + Link 2 prismatic -->
+                  <line x1="70" y1="165" x2="175" y2="95" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+                  <line x1="70" y1="165" x2="250" y2="45" stroke="#f59e0b" stroke-width="5" marker-end="url(#arr-dh2)"/>
+                  <circle cx="255" cy="42" r="4" fill="#ef4444"/>
+                  <text x="262" y="42" fill="#ef4444" font-size="11" font-weight="bold">P (Tool)</text>
+                  <!-- Angle and d2 labels -->
+                  <path d="M 110 165 A 40 40 0 0 0 103 143" fill="none" stroke="#10b981" stroke-width="2"/>
+                  <text x="115" y="150" fill="#10b981" font-size="12" font-weight="bold">θ₁</text>
+                  <text x="165" y="78" fill="#f59e0b" font-size="12" font-weight="bold">d₂ (z₁, z₂)</text>
+                  <text x="130" y="118" fill="#94a3b8" font-size="11">Joint 2 (P)</text>
+                </svg>
+              </div>
+              <div>
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Link $i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1 ($0\to 1$)</strong></td><td>$\theta_1$ (var)</td><td>$0$</td><td>$0$</td><td>$+90^\circ$ ($\pi/2$)</td></tr>
+                    <tr><td><strong>2 ($1\to 2$)</strong></td><td>$0$</td><td>$d_2$ (var)</td><td>$0$</td><td>$0$</td></tr>
+                  </tbody>
+                </table>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+                  <em>Frame assignment:</em> $z_0$ is out of the page (Joint 1 revolute axis). $z_1$ is aligned along the prismatic slide axis (perpendicular to $z_0$, hence $\alpha_1 = 90^\circ$). $d_2$ translates along $z_1$ to the tool point $P$.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2(b) 3-DOF RPP -->
+          <div class="example-card" style="margin-top: 16px;">
+            <div class="example-header">
+              <span class="example-badge">Q2(b)</span>
+              <div class="example-title">3-DOF RPP (Cylindrical) Manipulator</div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
+              <div class="diagram-container" style="margin:0; padding:12px;">
+                <svg viewBox="0 0 320 220" width="100%" height="200">
+                  <defs>
+                    <marker id="arr-rpp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+                  </defs>
+                  <!-- Base & vertical column -->
+                  <rect x="75" y="185" width="70" height="14" fill="#64748b" rx="2"/>
+                  <rect x="102" y="65" width="16" height="120" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <!-- Joint 1 rotation -->
+                  <path d="M 90 175 A 22 8 0 1 0 130 175" fill="none" stroke="#10b981" stroke-width="2"/>
+                  <text x="136" y="178" fill="#10b981" font-size="12" font-weight="bold">θ₁ (z₀)</text>
+                  <!-- Joint 2 vertical prismatic d2 -->
+                  <line x1="85" y1="120" x2="85" y2="55" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-rpp)"/>
+                  <text x="58" y="92" fill="#38bdf8" font-size="12" font-weight="bold">d₂ (z₁)</text>
+                  <!-- Joint 3 horizontal prismatic d3 -->
+                  <rect x="96" y="45" width="90" height="18" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="186" y1="54" x2="255" y2="54" stroke="#f59e0b" stroke-width="3" marker-end="url(#arr-rpp)"/>
+                  <text x="195" y="42" fill="#f59e0b" font-size="12" font-weight="bold">d₃ (z₂, z₃)</text>
+                  <circle cx="260" cy="54" r="4" fill="#ef4444"/>
+                  <text x="242" y="74" fill="#94a3b8" font-size="11">Face plate</text>
+                </svg>
+              </div>
+              <div>
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Link $i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1 ($0\to 1$)</strong></td><td>$\theta_1$ (var)</td><td>$l_1$ (or $0$)</td><td>$0$</td><td>$0^\circ$</td></tr>
+                    <tr><td><strong>2 ($1\to 2$)</strong></td><td>$0^\circ$</td><td>$d_2$ (var)</td><td>$0$</td><td>$-90^\circ$ ($-\pi/2$)</td></tr>
+                    <tr><td><strong>3 ($2\to 3$)</strong></td><td>$0^\circ$</td><td>$d_3$ (var)</td><td>$0$</td><td>$0^\circ$</td></tr>
+                  </tbody>
+                </table>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+                  <em>Frame assignment:</em> $z_0$ and $z_1$ are both vertical (rotation $\theta_1$ and vertical slide $d_2$, so $\alpha_1 = 0^\circ$). $z_2$ is horizontal along Joint 3, rotated by $\alpha_2 = -90^\circ$ about $x_2$. $d_3$ extends horizontally along $z_2$.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2(c) 3-DOF RRR -->
+          <div class="example-card" style="margin-top: 16px;">
+            <div class="example-header">
+              <span class="example-badge">Q2(c)</span>
+              <div class="example-title">3-DOF RRR Articulated Arm (Waist–Shoulder–Elbow)</div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
+              <div class="diagram-container" style="margin:0; padding:12px;">
+                <svg viewBox="0 0 320 220" width="100%" height="200">
+                  <defs>
+                    <marker id="arr-rrr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+                  </defs>
+                  <!-- Base & Waist -->
+                  <rect x="45" y="185" width="50" height="12" fill="#64748b" rx="2"/>
+                  <line x1="70" y1="185" x2="70" y2="115" stroke="#94a3b8" stroke-width="5"/>
+                  <path d="M 54 165 A 18 6 0 1 0 86 165" fill="none" stroke="#10b981" stroke-width="2"/>
+                  <text x="90" y="168" fill="#10b981" font-size="11" font-weight="bold">θ₁ (Waist, z₀)</text>
+                  <!-- Shoulder Joint 2 -->
+                  <circle cx="70" cy="115" r="7" fill="#38bdf8"/>
+                  <text x="15" y="110" fill="#38bdf8" font-size="11" font-weight="bold">Joint 2 (θ₂)</text>
+                  <!-- Link 2 -->
+                  <line x1="70" y1="115" x2="175" y2="55" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+                  <text x="108" y="75" fill="#cbd5e1" font-size="12" font-weight="bold">l₂</text>
+                  <!-- Elbow Joint 3 -->
+                  <circle cx="175" cy="55" r="7" fill="#f59e0b"/>
+                  <text x="160" y="38" fill="#f59e0b" font-size="11" font-weight="bold">Joint 3 (θ₃)</text>
+                  <!-- Link 3 -->
+                  <line x1="175" y1="55" x2="275" y2="85" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                  <text x="225" y="60" fill="#cbd5e1" font-size="12" font-weight="bold">l₃</text>
+                  <circle cx="275" cy="85" r="4" fill="#ef4444"/>
+                  <text x="262" y="103" fill="#ef4444" font-size="11" font-weight="bold">P</text>
+                </svg>
+              </div>
+              <div>
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Link $i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1 ($0\to 1$)</strong></td><td>$\theta_1$ (var)</td><td>$l_1$ (or $0$)</td><td>$0$</td><td>$+90^\circ$ ($\pi/2$)</td></tr>
+                    <tr><td><strong>2 ($1\to 2$)</strong></td><td>$\theta_2$ (var)</td><td>$0$</td><td>$l_2$</td><td>$0^\circ$</td></tr>
+                    <tr><td><strong>3 ($2\to 3$)</strong></td><td>$\theta_3$ (var)</td><td>$0$</td><td>$l_3$</td><td>$0^\circ$</td></tr>
+                  </tbody>
+                </table>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+                  <em>Frame assignment:</em> Waist axis $z_0$ is vertical ($d_1 = l_1$ if base origin is at ground, or $0$ at shoulder). Shoulder ($z_1$) and Elbow ($z_2$) axes are parallel and perpendicular to $z_0$, giving $\alpha_1 = +90^\circ$, $\alpha_2 = 0^\circ$, $\alpha_3 = 0^\circ$ with link lengths $l_2$ and $l_3$.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 3.12: HIGH-LEVEL ROADMAP & CORE PILLARS OF ROBOTICS (HANDWRITTEN PAGE 4) -->
@@ -3761,7 +4018,7 @@
 
           <div class="element-card" style="border-top: 4px solid var(--accent-blue);">
             <div class="card-header">
-              <div class="card-title">3. Trajectory & Path Planning</div>
+              <div class="card-title">3. Trajectory & Path Planning <span style="color:#ef4444;font-size:0.8em;font-weight:600;">(Excluded from End-Sem)</span></div>
               <span class="card-badge" style="background: var(--accent-blue); color: #fff;">Pillar 3</span>
             </div>
             <p style="font-size: 0.88rem;">
@@ -3876,7 +4133,7 @@
       <!-- SECTION 3.13: INTRODUCTION TO INVERSE KINEMATICS (IK) (HANDWRITTEN PAGE 1) -->
       <section id="ik-intro">
         <h2 class="section-heading">
-          <span class="sec-number">3.13</span> Introduction to Inverse Kinematics (IK) & Mathematical Formulation
+          <span class="sec-number">3.13</span> Introduction to Inverse Kinematics (IK) & Mathematical Formulation <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           <strong>Inverse Kinematics (IK)</strong> is the mathematical method of calculating the required joint variables vector $q = [q_1, q_2, \dots, q_n]^T \in \mathbb{R}^n$ when the desired end-effector position and orientation relative to the base frame, along with all geometric link parameters ($l_1, l_2, \dots, l_n$), are given:
@@ -3967,7 +4224,7 @@
       <!-- SECTION 3.14: ANALYTICAL INVERSE KINEMATICS (HANDWRITTEN PAGES 2, 3, 4, 5) -->
       <section id="ik-analytical">
         <h2 class="section-heading">
-          <span class="sec-number">3.14</span> Analytical Closed-Form Inverse Kinematics Solutions for 2-DOF Planar Arm
+          <span class="sec-number">3.14</span> Analytical Closed-Form Inverse Kinematics Solutions for 2-DOF Planar Arm <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
 
         <p>
@@ -4365,7 +4622,7 @@
       <!-- SECTION 3.19: GRADIENT DESCENT OPTIMIZATION FOR IK (HANDWRITTEN PAGES 3 & 4) -->
       <section id="ik-gradient-descent">
         <h2 class="section-heading">
-          <span class="sec-number">3.19</span> Numerical IK via Gradient Descent Optimization Algorithm
+          <span class="sec-number">3.19</span> Numerical IK via Gradient Descent Optimization Algorithm <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           When closed-form analytical solutions are intractable, <strong>Gradient Descent Optimization</strong> iteratively updates joint angles in the direction of steepest error reduction.
@@ -4447,7 +4704,7 @@
       <!-- SECTION 3.21: SOLVED EXAM PROBLEM — NUMERICAL GRADIENT DESCENT IK (HANDWRITTEN PAGES 1 & 2) -->
       <section id="ik-solved-problem">
         <h2 class="section-heading">
-          <span class="sec-number">3.21</span> Solved Exam Problem: Numerical Gradient Descent IK Iteration for a 2-Link Planar Manipulator
+          <span class="sec-number">3.21</span> Solved Exam Problem: Numerical Gradient Descent IK Iteration for a 2-Link Planar Manipulator <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
 
         <div class="example-card" style="border-color: var(--accent-coral);">
@@ -4503,10 +4760,52 @@
           </div>
 
           <div class="callout callout-tip" style="margin-top: 20px;">
-            <div class="callout-title"><i class="fa-solid fa-check"></i> Final Updated Joint Angles After Iteration 1 ($\theta^{(1)} = \theta^{(0)} + \alpha \Delta\theta$)</div>
+            <div class="callout-title"><i class="fa-solid fa-check"></i> Updated Joint Angles After Iteration 1 ($\theta^{(1)} = \theta^{(0)} + \alpha \Delta\theta$)</div>
             <div class="callout-content" style="font-size: 1.05rem;">
               $$\theta_1^{(1)} = 0.1 + 0.05(5.6762) = 0.1 + 0.2838 = \mathbf{0.3838 \text{ rad}} \quad (\mathbf{22.0^\circ})$$
               $$\theta_2^{(1)} = 0.1 + 0.05(2.4948) = 0.1 + 0.1247 = \mathbf{0.2247 \text{ rad}} \quad (\mathbf{12.9^\circ})$$
+            </div>
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-coral); margin-top: 18px;">
+            <strong>Step 5 (Iteration 2 — Gradient Descent):</strong> Evaluate at $\theta^{(1)} = [0.3838,\; 0.2247]^T\text{ rad}$ ($\theta_1 + \theta_2 = 0.6085\text{ rad}$):
+            $$x_1 = 2\cos(0.3838) + 1.5\cos(0.3838 + 0.2247) = 3.0852, \qquad y_1 = 2\sin(0.3838) + 1.5\sin(0.3838 + 0.2247) = 1.6064$$
+            Error $\Delta x_1 = f(\theta^{(1)}) - X_d = \begin{bmatrix} 3.0852 \\ 1.6064 \end{bmatrix} - \begin{bmatrix} 2.5 \\ 2.0 \end{bmatrix} = \begin{bmatrix} 0.5852 \\ -0.3936 \end{bmatrix}$<br>
+            Computing $J_1^T \Delta x_1 = \begin{bmatrix} -2.1545 \\ -0.9863 \end{bmatrix}$:
+            $$\theta^{(2)} = \begin{bmatrix} 0.3838 \\ 0.2247 \end{bmatrix} - 0.05 \begin{bmatrix} -2.1545 \\ -0.9863 \end{bmatrix} = \mathbf{\begin{bmatrix} 0.4915 \\ 0.2741 \end{bmatrix}\text{ rad}}$$
+            At $\theta^{(2)}$, the Cartesian error reduces to $\Delta x_2 = (0.3845,\; -0.0177)$.
+          </div>
+        </div>
+
+        <div class="example-card" style="border-color: var(--accent-amber); margin-top: 28px;">
+          <div class="example-header">
+            <span class="example-badge" style="background: var(--accent-amber); color: #fff;">Method 2</span>
+            <div class="example-title">Newton–Raphson (Inverse Jacobian) IK Method — Same 2-Link Planar Arm</div>
+          </div>
+          <p style="font-size: 0.95rem;">
+            From forward kinematics $X = f(\theta)$, linearizing gives $\Delta x = \left(\dfrac{\partial f}{\partial\theta}\right)\Delta\theta = J(\theta)\Delta\theta$, so:
+            $$\Delta\theta = J^{-1}(\theta)\,\Delta x, \qquad \theta_{k+1} = \theta_k - \alpha\, J^{-1}(\theta_k)\,\Delta x_k \quad (\Delta x_k = f(\theta_k) - X_d)$$
+            Here $J^{-1}(\theta_k) \in \mathbb{R}^{n\times m}$ directly maps Cartesian pose error $\Delta x$ into joint space $\theta$.
+          </p>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-amber);">
+            <strong>Iteration 1 (at $\theta^{(0)} = [0.1,\; 0.1]^T$, $e_0 = f(\theta^{(0)}) - X_d = [0.9601,\; -1.5023]^T$):</strong><br>
+            Determinant of $J_0$: $\det(J_0) = (-0.4977)(1.4701) - (-0.2987)(3.4601) \approx 0.2995$ (from lecture notes):
+            $$J_0^{-1} = \frac{1}{0.2995}\begin{bmatrix} 1.4701 & 0.2987 \\ -3.4601 & -0.4977 \end{bmatrix} \implies J_0^{-1} e_0 = \begin{bmatrix} 3.2179 \\ -8.5977 \end{bmatrix}$$
+            $$\theta^{(1)} = \begin{bmatrix} 0.1 \\ 0.1 \end{bmatrix} - 0.05 \begin{bmatrix} 3.2179 \\ -8.5977 \end{bmatrix} = \mathbf{\begin{bmatrix} -0.0609 \\ 0.5298 \end{bmatrix}\text{ rad}}$$
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-blue);">
+            <strong>Iteration 2 (at $\theta^{(1)} = [-0.0609,\; 0.5298]^T$):</strong><br>
+            $$f(\theta^{(1)}) = \begin{bmatrix} 3.3344 \\ 0.5561 \end{bmatrix}, \qquad e_1 = f(\theta^{(1)}) - X_d = \begin{bmatrix} 0.8344 \\ -1.4439 \end{bmatrix}$$
+            $$J_1^{-1} e_1 = \begin{bmatrix} 0.0909 \\ -1.3055 \end{bmatrix} \implies \theta^{(2)} = \begin{bmatrix} -0.0609 \\ 0.5298 \end{bmatrix} - 0.05 \begin{bmatrix} 0.0909 \\ -1.3055 \end{bmatrix} = \mathbf{\begin{bmatrix} -0.0654 \\ 0.5951 \end{bmatrix}\text{ rad}}$$
+            End-effector is now at $\begin{bmatrix} 3.290 \\ 0.627 \end{bmatrix}$ with residual error norm $= 1.255$.
+          </div>
+
+          <div class="callout callout-info" style="margin-top: 16px;">
+            <div class="callout-title"><i class="fa-solid fa-scale-balanced"></i> Lecture Comparison: Gradient Descent vs. Newton–Raphson</div>
+            <div class="callout-content" style="font-size: 0.95rem;">
+              For this damped step size ($\alpha = 0.05$) near a small-determinant configuration ($\det(J_0) \approx 0.30$), <strong>Gradient Descent converges much faster per iteration</strong> ($\|e_2\| \approx 0.385$ vs. $1.255$ for Newton–Raphson) and avoids matrix inversion $J^{-1}$, which can become singular or ill-conditioned.
             </div>
           </div>
         </div>
@@ -4707,7 +5006,7 @@
       <!-- SECTION 4.4: ROTATION MATRIX DERIVATION & 5 PROPERTIES -->
       <section id="rotation-matrix-properties">
         <h2 class="section-heading">
-          <span class="sec-number">4.4</span> Geometric Derivation & 5 Fundamental Properties of Rotation Matrices
+          <span class="sec-number">4.4</span> Geometric Derivation & 5 Fundamental Properties of Rotation Matrices <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           Suppose reference frame $\{2\}$ is obtained by rotating reference frame $\{1\}$ by an angle $\theta$ around their common origin. We derive how to describe reference frame $\{2\}$ relative to frame $\{1\}$ mathematically using a Unit Circle of radius 1.
@@ -5049,6 +5348,27 @@
           </div>
 
         </div>
+
+        <!-- Missing Lecture Worked Examples from PDF 2 (p. 21 & p. 24) -->
+        <div class="example-card" style="border-color: var(--accent-blue); margin-top: 28px;">
+          <div class="example-header">
+            <span class="example-badge" style="background: var(--accent-blue); color: #fff;">Worked Lecture Examples</span>
+            <div class="example-title">30° Planar Rotation Matrix &amp; Vector Coordinate Mapping ($P_A \to P_B$)</div>
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-blue);">
+            <strong>Example A (Frame $\{0\}$ and $\{1\}$ rotated by $30^\circ$ about $z_0$):</strong><br>
+            Frame $\{1\}$ is rotated counterclockwise by $\theta = 30^\circ$ relative to frame $\{0\}$. Using unit-vector projections ($\hat{x}_1 \cdot \hat{x}_0 = \cos 30^\circ$, $\hat{y}_1 \cdot \hat{x}_0 = -\sin 30^\circ$, etc.):
+            $$R_1^0 = R_z(30^\circ) = \begin{bmatrix} \cos 30^\circ & -\sin 30^\circ & 0 \\ \sin 30^\circ & \cos 30^\circ & 0 \\ 0 & 0 & 1 \end{bmatrix} = \begin{bmatrix} 0.866 & -0.500 & 0 \\ 0.500 & 0.866 & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-coral); margin-top: 14px;">
+            <strong>Example B (Finding $P_B$ given $P_A = [0,\; 2,\; 0]^T$ and $30^\circ$ $\hat{z}$-rotation):</strong><br>
+            Frame $\{B\}$ is rotated relative to frame $\{A\}$ about $\hat{z}$ by $30^\circ$. Given $P_A = \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix}$, find $P_B$.<br>
+            Since $P_A = R_B^A P_B$, we invert (transpose) the rotation matrix to express the vector in frame $\{B\}$:
+            $$P_B = \left(R_B^A\right)^T P_A = R_z(-30^\circ) P_A = \begin{bmatrix} \cos 30^\circ & \sin 30^\circ & 0 \\ -\sin 30^\circ & \cos 30^\circ & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 2\sin 30^\circ \\ 2\cos 30^\circ \\ 0 \end{bmatrix} = \mathbf{\begin{bmatrix} 1.000 \\ 1.732 \\ 0 \end{bmatrix}}$$
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 4.6: WORKED EXAMPLES & FIXED-AXIS ROTATIONS (NEW HANDWRITTEN PAGE 3) -->
@@ -5090,7 +5410,7 @@
       <!-- SECTION 4.7: SOLVED HOMOGENEOUS TRANSFORMATIONS & OPERATORS (NEW HANDWRITTEN PAGES 1, 2, 3 & 4) -->
       <section id="homogeneous-transform-solved">
         <h2 class="section-heading">
-          <span class="sec-number">4.7</span> Solved $4 \times 4$ Homogeneous Transformations & Vector Operators
+          <span class="sec-number">4.7</span> Solved $4 \times 4$ Homogeneous Transformations & Vector Operators <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
 
         <!-- Problem 1: Full Numerical 4x4 Frame Transformation -->
@@ -5186,7 +5506,7 @@
       <!-- SECTION 5.1: TRAJECTORY FUNDAMENTALS & SCHEMES (HANDWRITTEN PAGE 3) -->
       <section>
         <h2 class="section-heading">
-          <span class="sec-number">5.1</span> Fundamentals of Robot Trajectories & Path Generation Schemes
+          <span class="sec-number">5.1</span> Fundamentals of Robot Trajectories & Path Generation Schemes <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           A <strong>Trajectory</strong> refers to the complete time history of position, velocity, and acceleration ($q(t), \dot{q}(t), \ddot{q}(t)$) specified for each degree of freedom as a robot moves from an initial state to a goal state.
@@ -5232,12 +5552,32 @@
             </ul>
           </div>
         </div>
+
+        <div class="assignment-box" id="assignment-q1a">
+          <div class="assignment-header">
+            <span class="assignment-badge"><i class="fa-solid fa-pen-to-square"></i> Internal Assessment Q1(a)</span>
+            <strong style="font-size: 1.05rem;">Trajectory Planning: Definition, Path vs. Trajectory &amp; Generation Methods</strong>
+          </div>
+          <p style="font-size: 0.95rem;">
+            <strong>Question:</strong> Define trajectory planning and state the difference between a path and a trajectory. List the common methods used to generate a trajectory.
+          </p>
+          <div class="derivation-step" style="border-left-color: #8b5cf6;">
+            <strong>Answer:</strong><br>
+            &bull; <strong>Trajectory Planning:</strong> The process of generating a smooth, time-parameterized motion profile—position $q(t)$, velocity $\dot{q}(t)$, and acceleration $\ddot{q}(t)$—that moves a robot's joints or end-effector from an initial configuration to a final configuration (optionally through via points) while respecting kinematic/dynamic constraints.<br><br>
+            &bull; <strong>Path vs. Trajectory:</strong><br>
+            &nbsp;&nbsp;&ndash; A <strong>Path</strong> is purely <em>geometric</em>: it is the locus of points in joint space or Cartesian space that the robot follows, with <strong>no time information</strong>.<br>
+            &nbsp;&nbsp;&ndash; A <strong>Trajectory</strong> is a <strong>path + timing law</strong>: it specifies <em>where</em> the robot should be at every instant $t$, along with its velocity and acceleration.<br><br>
+            &bull; <strong>Common Trajectory Generation Methods:</strong><br>
+            &nbsp;&nbsp;1. <em>Joint Space Schemes:</em> Cubic (3rd-order) polynomials, Quintic (5th-order) polynomials, Linear Segments with Parabolic Blends (LSPB / trapezoidal velocity profile).<br>
+            &nbsp;&nbsp;2. <em>Cartesian Space Schemes:</em> Straight-line and circular interpolation in task space (converted via IK at each sample step).
+          </div>
+        </div>
       </section>
 
       <!-- SECTION 5.2: CUBIC POLYNOMIAL TRAJECTORIES (HANDWRITTEN PAGES 3 & 4) -->
       <section id="cubic-polynomials">
         <h2 class="section-heading">
-          <span class="sec-number">5.2</span> Joint Space Trajectory Interpolation via $3^{\text{rd}}$-Order Cubic Polynomials
+          <span class="sec-number">5.2</span> Joint Space Trajectory Interpolation via $3^{\text{rd}}$-Order Cubic Polynomials <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           To move a joint from initial angle $\theta_0$ at $t=0$ to final angle $\theta_f$ at $t=t_f$ while ensuring zero start and end velocities, a <strong>3rd-order Cubic Polynomial</strong> is the minimum required order polynomial to satisfy all 4 boundary conditions.
@@ -5304,13 +5644,13 @@
       <!-- SECTION 5.4: WORKED EXAM PROBLEM — VIA-POINT TRAJECTORY GENERATION (HANDWRITTEN PAGES 4 & 5) -->
       <section id="trajectory-worked-ex">
         <h2 class="section-heading">
-          <span class="sec-number">5.4</span> Worked Exam Problem: Multi-Segment Trajectory Generation with Via Point
+          <span class="sec-number">5.4</span> Worked Exam Problem: Multi-Segment Trajectory Generation with Via Point <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
 
         <div class="example-card" style="border-color: var(--accent-blue);">
           <div class="example-header">
-            <span class="example-badge" style="background: var(--accent-blue); color: #fff;">Worked Exam Problem</span>
-            <div class="example-title">1-DOF Manipulator Trajectory ($A \to B \to C$)</div>
+            <span class="assignment-badge"><i class="fa-solid fa-pen-to-square"></i> Internal Assessment Q1(b)</span>
+            <div class="example-title">1-DOF Manipulator Trajectory ($A \to B \to C$) — Position, Velocity &amp; Acceleration</div>
           </div>
 
           <div class="callout callout-info">
@@ -5349,6 +5689,17 @@
             Subtracting: $4 a_{23} = -3 \implies \mathbf{a_{23} = -0.75}$<br>
             $4 a_{22} = 1 - 8(-0.75) = 1 + 6 = 7 \implies \mathbf{a_{22} = 1.75}$<br>
             $$\mathbf{q_2(t') = 15 + 2 t' + 1.75 t'^2 - 0.75 t'^3 \quad (0 \le t' \le 2\text{ s})}$$
+          </div>
+
+          <div class="callout callout-tip" style="margin-top: 16px;">
+            <div class="callout-title"><i class="fa-solid fa-check"></i> Complete Position, Velocity &amp; Acceleration Expressions (Both Segments)</div>
+            <div class="callout-content" style="font-size: 0.95rem;">
+              <strong>Segment 1 ($A \to B$, $0 \le t \le 2\text{ s}$):</strong>
+              $$q_1(t) = 2 + 7.75t^2 - 2.875t^3, \qquad \dot{q}_1(t) = 15.5t - 8.625t^2, \qquad \ddot{q}_1(t) = 15.5 - 17.25t$$
+              <strong>Segment 2 ($B \to C$, $0 \le t' \le 2\text{ s}$, where $t' = t - 2$):</strong>
+              $$q_2(t') = 15 + 2t' + 1.75t'^2 - 0.75t'^3, \qquad \dot{q}_2(t') = 2 + 3.5t' - 2.25t'^2, \qquad \ddot{q}_2(t') = 3.5 - 4.5t'$$
+              <em>Unit note:</em> Above keeps $q$ in degrees and $\dot{q}_B = 2$ numerically as in the lecture notes. If converting $\dot{q}_B = 2\text{ rad/s} = 114.59^\circ/\text{s}$ (or $q$ to radians: $q_A = 0.0349, q_B = 0.2618, q_C = 0.3491\text{ rad}$), substitute those consistent units into the same boundary-condition formulas.
+            </div>
           </div>
         </div>
       </section>
@@ -5446,6 +5797,13 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: 18px;">
+          <div class="callout-title"><i class="fa-solid fa-wave-square"></i> Control &amp; Frequency Response Analysis Note (Lecture Margin)</div>
+          <div class="callout-content" style="font-size: 0.92rem;">
+            For closed-loop dynamic control of robotic joints, stability and frequency response are analyzed using <strong>Polar Plots</strong>, <strong>Bode Plots</strong>, and <strong>Nyquist Plots</strong>.
+          </div>
         </div>
       </section>
 
@@ -5569,102 +5927,6 @@
         </div>
       </section>
 
-      <!-- CHAPTER 7 BANNER -->
-      <div id="path-planning-intro" style="margin-top: 80px;">
-        <div class="chapter-badge" style="background: rgba(0, 117, 164, 0.15); border-color: rgba(0, 117, 164, 0.3); color: var(--accent-blue);">
-          <i class="fa-solid fa-map"></i> Chapter 07 &bull; Path Planning & Obstacle Avoidance
-        </div>
-        <h1 class="chapter-heading">Path Planning, Configuration Space & Obstacle Avoidance</h1>
-        <p class="lead-text">
-          Distinction between Path Planning and Trajectory Planning, Configuration Space (C-Space) obstacles, graph search methods ($A^*$, Dijkstra), sampling-based planners (RRT), and real-time reactive Artificial Potential Field methods.
-        </p>
-      </div>
-
-      <!-- SECTION 7.1: PATH VS TRAJECTORY PLANNING -->
-      <section>
-        <h2 class="section-heading">
-          <span class="sec-number">7.1</span> Path Planning vs. Trajectory Planning
-        </h2>
-        <p>
-          In autonomous robotics, navigational motion generation is split into two distinct hierarchical stages:
-        </p>
-
-        <div class="elements-grid">
-          <div class="element-card" style="border-top: 4px solid var(--accent-coral);">
-            <div class="card-header">
-              <div class="card-title">Path Planning (Pure Geometry)</div>
-              <span class="card-badge" style="background: var(--accent-coral); color: #fff;">Spatial Curve</span>
-            </div>
-            <p style="font-size: 0.9rem;">
-              Finds a continuous collision-free geometric curve $S(s) \in \mathcal{C}_{free}$ connecting start pose $q_{start}$ to goal pose $q_{goal}$ in space, independent of time.
-            </p>
-          </div>
-
-          <div class="element-card" style="border-top: 4px solid var(--accent-emerald);">
-            <div class="card-header">
-              <div class="card-title">Trajectory Planning (Time Parameterization)</div>
-              <span class="card-badge" style="background: var(--accent-emerald); color: #fff;">Time History</span>
-            </div>
-            <p style="font-size: 0.9rem;">
-              Assigns a time history $q(t), \dot{q}(t), \ddot{q}(t)$ along the geometric path, taking into account motor torque limits, velocity constraints, and acceleration limits.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 7.2: C-SPACE & OBSTACLES -->
-      <section id="c-space-obstacles">
-        <h2 class="section-heading">
-          <span class="sec-number">7.2</span> Configuration Space (C-Space) & Obstacles
-        </h2>
-        <p>
-          The <strong>Configuration Space ($\mathcal{C}$)</strong> of a robot is the space of all possible robot poses (joint angles $q \in \mathbb{R}^n$). By growing physical obstacles in workspace by the robot's geometry, the robot can be modeled as a single point moving through $\mathcal{C}$-space divided into:
-        </p>
-
-        <div class="math-block" style="font-size: 1.15rem; color: var(--accent-blue);">
-          $$\mathcal{C} = \mathcal{C}_{\text{free}} \cup \mathcal{C}_{\text{obs}}$$
-        </div>
-      </section>
-
-      <!-- SECTION 7.3: PLANNING ALGORITHMS -->
-      <section id="planning-algorithms">
-        <h2 class="section-heading">
-          <span class="sec-number">7.3</span> Path Planning Algorithms ($A^*$, RRT, Potential Fields)
-        </h2>
-        
-        <div class="elements-grid">
-          <div class="element-card">
-            <div class="card-header">
-              <div class="card-title">1. Graph Search ($A^*$)</div>
-              <span class="card-badge">Optimal Grid</span>
-            </div>
-            <p style="font-size: 0.88rem;">
-              Evaluates node cost $f(n) = g(n) + h(n)$ on discretized grids to guarantee the shortest path.
-            </p>
-          </div>
-
-          <div class="element-card">
-            <div class="card-header">
-              <div class="card-title">2. Sampling (RRT)</div>
-              <span class="card-badge">High DOF</span>
-            </div>
-            <p style="font-size: 0.88rem;">
-              Rapidly-Exploring Random Trees randomly sample C-space to connect high-DOF manipulators efficiently.
-            </p>
-          </div>
-
-          <div class="element-card">
-            <div class="card-header">
-              <div class="card-title">3. Potential Fields</div>
-              <span class="card-badge">Real-Time Reactive</span>
-            </div>
-            <p style="font-size: 0.88rem;">
-              Combines attractive goal potential $U_{\text{att}}$ with repulsive obstacle potential $U_{\text{rep}}$ for online local navigation.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <!-- CHAPTER 8 BANNER -->
       <div id="robotic-sensors" style="margin-top: 80px;">
         <div class="chapter-badge" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.3); color: var(--accent-amber);">
@@ -5679,7 +5941,7 @@
       <!-- SECTION 8.1: ROBOTIC SENSORS TAXONOMY & WORKING PRINCIPLES -->
       <section>
         <h2 class="section-heading">
-          <span class="sec-number">8.1</span> Robotic Sensors Taxonomy & Operating Principles
+          <span class="sec-number">8.1</span> Robotic Sensors Taxonomy & Operating Principles <span class="important-badge"><i class="fa-solid fa-star"></i> Important</span>
         </h2>
         <p>
           Robotic sensors convert physical environment parameters into electrical signals, enabling closed-loop feedback, state estimation, and environmental interaction.
@@ -5836,6 +6098,76 @@
             &bull; <strong>Feature Extraction</strong>: Detects geometric primitives such as object edges (Sobel, Canny filter gradients $\nabla I$), corners (Harris, Shi-Tomasi), line contours (Hough Transform), and invariant keypoints (SIFT, ORB).<br>
             &bull; <strong>Centroid Calculation</strong>: Computes part pickup center $(x_c, y_c)$ using image spatial moments $M_{pq}$:
             $$x_c = \frac{M_{10}}{M_{00}}, \qquad y_c = \frac{M_{01}}{M_{00}}$$
+          </div>
+        </div>
+
+        <!-- Internal Assessment Q3(a), Q3(b), Q3(c) -->
+        <div class="assignment-box" id="assignment-q3">
+          <div class="assignment-header">
+            <span class="assignment-badge"><i class="fa-solid fa-pen-to-square"></i> Internal Assessment Q3(a)–(c)</span>
+            <strong style="font-size: 1.08rem;">Robotic Sensors, Machine Vision, SLAM &amp; Odometry</strong>
+          </div>
+
+          <div class="derivation-step" style="border-left-color: #8b5cf6;">
+            <strong>Q3(a): Classify sensors into proprioceptive (internal) and exteroceptive (external) sensors. Explain the working of any four of them.</strong><br><br>
+            &bull; <strong>Proprioceptive (Internal) Sensors:</strong> Measure the internal state of the robot itself (joint angles, velocities, motor currents, forces). <em>Examples:</em> Optical encoders, potentiometers, tachometers, resolvers, IMU (gyroscope/accelerometer), joint torque sensors.<br>
+            &bull; <strong>Exteroceptive (External) Sensors:</strong> Measure information about the robot's external environment and interaction with objects. <em>Examples:</em> Ultrasonic (acoustic) sensors, LiDAR/optical proximity sensors, cameras (vision), tactile/force–torque wrist sensors.<br><br>
+            <strong>Working of Four Sensors:</strong><br>
+            1. <strong>Optical Encoder (Proprioceptive):</strong> A slotted disc attached to the motor shaft rotates between an LED light source and a photodetector. Each slot produces a digital pulse; counting pulses gives angular position $\theta$, pulse frequency gives angular velocity $\omega$, and quadrature channels ($A, B$ shifted by $90^\circ$) give rotation direction.<br>
+            2. <strong>Force / Torque Sensor (Proprioceptive/Exteroceptive):</strong> Uses strain gauges bonded to a compliant mechanical structure (e.g., at the wrist). Applied force/torque deforms the structure, changing electrical resistance ($\Delta R / R$) measured via a Wheatstone bridge to compute 3-axis forces and 3-axis torques.<br>
+            3. <strong>Ultrasonic / Acoustic Sensor (Exteroceptive):</strong> Emits a high-frequency sound pulse (typically $40\text{ kHz}$) and measures the Time-of-Flight (ToF) $\Delta t$ for the echo to return from an obstacle. Distance is $d = \frac{v_{\text{sound}} \cdot \Delta t}{2}$.<br>
+            4. <strong>Optical Proximity / LiDAR Sensor (Exteroceptive):</strong> Projects infrared/laser light onto a target and measures either reflected intensity or laser Time-of-Flight / phase shift to compute precise 2D/3D range measurements.
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-blue); margin-top: 16px;">
+            <strong>Q3(b): What is robot vision? Describe the main steps of a robot (machine) vision system.</strong><br><br>
+            <strong>Robot Vision</strong> is the capability of a robot to capture visual data from its workspace via cameras, process the images, and extract geometric/semantic information to guide manipulation, inspection, pick-and-place, and navigation.<br><br>
+            <strong>Main Steps of a Robot Vision System:</strong><br>
+            1. <strong>Image Acquisition:</strong> Capturing 2D/3D frames using CCD/CMOS or RGB-D cameras under controlled illumination.<br>
+            2. <strong>Preprocessing:</strong> Noise removal (Gaussian/median filtering), contrast enhancement, and geometric distortion correction.<br>
+            3. <strong>Segmentation:</strong> Partitioning the image into foreground objects and background (thresholding $I(x,y) > T$, Otsu's method, edge-based segmentation).<br>
+            4. <strong>Feature Extraction:</strong> Computing edges (Sobel/Canny), corners (Harris), keypoints (SIFT/ORB), area, and centroid $(x_c, y_c)$.<br>
+            5. <strong>Object Recognition / Classification:</strong> Matching extracted features against known models or ML classifiers to identify the part.<br>
+            6. <strong>Pose Estimation &amp; Visual Guidance:</strong> Transforming image coordinates into robot base frame coordinates (using $T_B^C$) to command the end-effector.
+          </div>
+
+          <div class="derivation-step" style="border-left-color: var(--accent-emerald); margin-top: 16px;">
+            <strong>Q3(c): Define SLAM and odometry. Explain the basic working principle of SLAM.</strong><br><br>
+            &bull; <strong>Odometry:</strong> The estimation of a robot's change in position and orientation over time using proprioceptive motion sensors (e.g., wheel encoders, IMU, or visual feature tracking). Because it integrates incremental measurements, odometry accumulates <strong>drift error</strong> over long distances.<br>
+            &bull; <strong>SLAM (Simultaneous Localization and Mapping):</strong> The computational problem of a robot building a consistent map of an unknown environment while simultaneously estimating its own pose (position and orientation) within that map.<br><br>
+            <strong>Basic Working Principle of SLAM:</strong><br>
+            1. <strong>Prediction (Odometry / Motion Model):</strong> Control inputs and wheel/IMU odometry predict the robot's new pose $\hat{x}_t$ (with growing uncertainty).<br>
+            2. <strong>Observation (Exteroceptive Sensing):</strong> LiDAR or camera sensors observe nearby landmarks/features in the environment.<br>
+            3. <strong>Data Association &amp; Update:</strong> Observed landmarks are matched to existing map landmarks; the error (innovation) corrects both the robot pose and landmark positions (e.g., via EKF-SLAM or Factor Graphs).<br>
+            4. <strong>Loop Closure:</strong> When the robot revisits a previously mapped area, it recognizes the landmarks and eliminates accumulated odometry drift across the entire map.
+
+            <div class="diagram-container" style="margin-top: 14px; padding: 12px;">
+              <svg viewBox="0 0 640 120" width="100%" height="110">
+                <defs>
+                  <marker id="arr-slam" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/></marker>
+                </defs>
+                <rect x="10" y="25" width="135" height="52" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/>
+                <text x="77" y="47" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">1. Prediction</text>
+                <text x="77" y="64" text-anchor="middle" fill="#94a3b8" font-size="10">Odometry / IMU</text>
+                <line x1="145" y1="51" x2="175" y2="51" stroke="#10b981" stroke-width="2" marker-end="url(#arr-slam)"/>
+
+                <rect x="175" y="25" width="135" height="52" rx="8" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2"/>
+                <text x="242" y="47" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="bold">2. Observation</text>
+                <text x="242" y="64" text-anchor="middle" fill="#94a3b8" font-size="10">LiDAR / Camera</text>
+                <line x1="310" y1="51" x2="340" y2="51" stroke="#10b981" stroke-width="2" marker-end="url(#arr-slam)"/>
+
+                <rect x="340" y="25" width="135" height="52" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2"/>
+                <text x="407" y="47" text-anchor="middle" fill="#10b981" font-size="11" font-weight="bold">3. State Update</text>
+                <text x="407" y="64" text-anchor="middle" fill="#94a3b8" font-size="10">Pose + Map</text>
+                <line x1="475" y1="51" x2="505" y2="51" stroke="#10b981" stroke-width="2" marker-end="url(#arr-slam)"/>
+
+                <rect x="505" y="25" width="125" height="52" rx="8" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="567" y="47" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">4. Loop Closure</text>
+                <text x="567" y="64" text-anchor="middle" fill="#94a3b8" font-size="10">Drift Correction</text>
+
+                <path d="M 567 77 L 567 104 L 77 104 L 77 79" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-slam)"/>
+              </svg>
+            </div>
           </div>
         </div>
       </section>
