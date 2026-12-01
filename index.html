@@ -768,7 +768,7 @@
       <div class="actions-group">
         <button class="btn" id="themeToggleBtn" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Dark Mode</button>
         <button class="btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Export / Print</button>
-        <button class="btn btn-primary" onclick="scrollToSim()"><i class="fa-solid fa-play"></i> Launch Physics Engine</button>
+        <button class="btn btn-primary" id="assignmentFilterBtn" onclick="toggleAssignmentFilter()"><i class="fa-solid fa-clipboard-check"></i> Assignment Only</button>
       </div>
     </header>
 
@@ -3790,6 +3790,61 @@
     updateSimParams();
     updateGantryParams();
     requestAnimationFrame(animate);
+
+    let assignmentFilterActive = false;
+    function toggleAssignmentFilter() {
+      assignmentFilterActive = !assignmentFilterActive;
+      const btn = document.getElementById('assignmentFilterBtn');
+      const main = document.querySelector('.content-container');
+      let extraBox = document.getElementById('assignment-missing-solutions');
+      if (!extraBox && main) {
+        extraBox = document.createElement('div');
+        extraBox.id = 'assignment-missing-solutions';
+        extraBox.className = 'card';
+        extraBox.style.cssText = 'margin: 24px 0; padding: 24px; border: 2px solid var(--accent-coral); border-radius: 12px; background: var(--bg-card);';
+        extraBox.innerHTML = `
+          <h2 style="color: var(--accent-coral); margin-bottom: 12px;"><i class="fa-solid fa-clipboard-check"></i> Internal Assessment: Additional Solved Questions</h2>
+          <p style="margin-bottom: 16px; color: var(--text-muted);">Questions from the Internal Assessment (excluding Path Planning) not previously in the textbook:</p>
+          <h3 style="margin-top: 16px;">Q2(a): 2-DOF Planar RP Manipulator — D-H Parameters</h3>
+          <table style="width:100%; border-collapse:collapse; margin:10px 0 18px;">
+            <thead><tr style="border-bottom:1px solid var(--border-color); text-align:left;"><th>Link i</th><th>&theta;<sub>i</sub></th><th>d<sub>i</sub></th><th>a<sub>i</sub></th><th>&alpha;<sub>i</sub></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>&theta;<sub>1</sub></td><td>0</td><td>0</td><td>+90&deg; (&pi;/2)</td></tr>
+              <tr><td>2</td><td>0</td><td>d<sub>2</sub></td><td>0</td><td>0&deg;</td></tr>
+            </tbody>
+          </table>
+          <h3 style="margin-top: 16px;">Q2(b): 3-DOF RPP Manipulator — D-H Parameters</h3>
+          <table style="width:100%; border-collapse:collapse; margin:10px 0 18px;">
+            <thead><tr style="border-bottom:1px solid var(--border-color); text-align:left;"><th>Link i</th><th>&theta;<sub>i</sub></th><th>d<sub>i</sub></th><th>a<sub>i</sub></th><th>&alpha;<sub>i</sub></th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>&theta;<sub>1</sub></td><td>0</td><td>0</td><td>0&deg;</td></tr>
+              <tr><td>2</td><td>0</td><td>d<sub>2</sub></td><td>0</td><td>+90&deg; (&pi;/2)</td></tr>
+              <tr><td>3</td><td>0</td><td>d<sub>3</sub></td><td>0</td><td>0&deg;</td></tr>
+            </tbody>
+          </table>
+          <h3 style="margin-top: 16px;">Q3(c): SLAM &amp; Odometry</h3>
+          <p><strong>Odometry:</strong> Estimates a robot's change in position and orientation over time using motion sensors (wheel encoders, IMU); prone to cumulative drift.</p>
+          <p><strong>SLAM (Simultaneous Localization and Mapping):</strong> Building a map of an unknown environment while simultaneously tracking the robot's pose within it via: (1) <em>Prediction</em> (odometry motion update), (2) <em>Observation</em> (LiDAR/vision landmark extraction), and (3) <em>Data Association &amp; Loop Closure</em> (correcting pose and map uncertainty).</p>
+        `;
+        main.prepend(extraBox);
+      }
+      if (assignmentFilterActive) {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Assignment Only (ON)';
+        btn.style.background = 'var(--accent-emerald)';
+        if (extraBox) extraBox.style.display = 'block';
+        const assignmentIds = new Set(['trajectory-intro', 'trajectory-worked-ex', 'dh-example-rrr', 'robotic-sensors', 'robotic-vision', 'image-processing', 'assignment-missing-solutions']);
+        document.querySelectorAll('.content-container > div[id], .content-container > section[id]').forEach(el => {
+          el.style.display = assignmentIds.has(el.id) ? '' : 'none';
+        });
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Assignment Only';
+        btn.style.background = '';
+        if (extraBox) extraBox.style.display = 'none';
+        document.querySelectorAll('.content-container > div[id], .content-container > section[id]').forEach(el => {
+          if (el.id !== 'assignment-missing-solutions') el.style.display = '';
+        });
+      }
+    }
   </script>
 </body>
 </html>
