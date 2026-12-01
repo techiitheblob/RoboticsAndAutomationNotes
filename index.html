@@ -7105,15 +7105,17 @@
         btn.innerHTML = '<i class="fa-solid fa-check"></i> Assignment Only (ON)';
         btn.style.background = 'var(--accent-emerald)';
         if (extraBox) extraBox.style.display = 'block';
-        const assignmentIds = new Set(['trajectory-intro', 'trajectory-worked-ex', 'dh-example-rrr', 'robotic-sensors', 'robotic-vision', 'image-processing', 'assignment-missing-solutions']);
-        document.querySelectorAll('.content-container > div[id], .content-container > section[id]').forEach(el => {
-          el.style.display = assignmentIds.has(el.id) ? '' : 'none';
+        const assignmentIds = ['trajectory-intro', 'trajectory-worked-ex', 'dh-example-rrr', 'robotic-sensors', 'robotic-vision', 'image-processing', 'assignment-missing-solutions'];
+        document.querySelectorAll('.content-container > *').forEach(el => {
+          const isMatch = assignmentIds.includes(el.id) || assignmentIds.some(id => el.querySelector && el.querySelector('#' + id));
+          el.style.display = isMatch ? '' : 'none';
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         btn.innerHTML = '<i class="fa-solid fa-clipboard-check"></i> Assignment Only';
         btn.style.background = '';
         if (extraBox) extraBox.style.display = 'none';
-        document.querySelectorAll('.content-container > div[id], .content-container > section[id]').forEach(el => {
+        document.querySelectorAll('.content-container > *').forEach(el => {
           if (el.id !== 'assignment-missing-solutions') el.style.display = '';
         });
       }
